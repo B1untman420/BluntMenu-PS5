@@ -1,0 +1,149 @@
+<p align="center">
+  <img src="docs/banner.png" width="640" alt="BluntMenu">
+</p>
+
+<h1 align="center">BluntMenu for GTA 6 on PS5</h1>
+
+<p align="center">
+  <strong>Fly like Superman. Drive across the bay. Run a weed empire on the side.</strong><br>
+  A story mode mod menu for Grand Theft Auto VI on a jailbroken PS5, made for the controller.
+</p>
+
+<p align="center">
+  <a href="https://github.com/B1untman420/BluntMenu-PS5/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/badge/Download-Latest_release-A3F04B?style=for-the-badge&amp;logo=github&amp;logoColor=white&amp;labelColor=19261F"></a>
+  <a href="https://github.com/B1untman420/BluntMenu-PS5/releases/latest"><img alt="Latest version" src="https://img.shields.io/github/v/release/B1untman420/BluntMenu-PS5?style=for-the-badge&amp;label=Version&amp;color=A3F04B&amp;labelColor=19261F"></a>
+  <a href="https://discord.gg/u4nuxAuG77"><img alt="Join the BluntMenu Discord" src="https://img.shields.io/badge/Join_Discord-5865F2?style=for-the-badge&amp;logo=discord&amp;logoColor=white"></a>
+  <a href="https://github.com/B1untman420/BluntMenu"><img alt="BluntMenu for PC" src="https://img.shields.io/badge/PC_version-23334A?style=for-the-badge"></a>
+</p>
+
+<p align="center">
+  <a href="#gameplay">Gameplay</a> &nbsp;·&nbsp;
+  <a href="#new-in-v036">What’s new</a> &nbsp;·&nbsp;
+  <a href="#installation">Installation</a> &nbsp;·&nbsp;
+  <a href="#updating-and-uninstalling">Updating</a> &nbsp;·&nbsp;
+  <a href="#controls">Controls</a> &nbsp;·&nbsp;
+  <a href="#troubleshooting">Troubleshooting</a>
+</p>
+
+<p align="center">
+  <img src="docs/img/demo.gif" width="800" alt="Going through the Main Menu, Super Heroes, Abilities and Fun & Chaos">
+</p>
+
+> **Compatibility** · Needs a **jailbroken PS5** with an ELF loader on port `9021`, and GTA VI **`01.002.001`** or **`01.003.001`** (`PPSA38500` or `PPSA01547`). On firmware 14.40 or 14.42 with a PSN copy, load [kstuff-NG v1.06](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06) or newer first. The jailbreak and the game don’t come with the menu.
+
+> **The first release is on its way.** Join [Discord](https://discord.gg/u4nuxAuG77) to hear when it’s out.
+
+## Gameplay
+
+| Play style | What you can do |
+| :--- | :--- |
+| 🦸 **Hero or villain** | Pick from 23, each with a power: Superman, Spider-Man, Iron Man, The Hulk, Thor, Batman, Wolverine, Homelander, Venom, Thanos and more. |
+| 🏎️ **Getaway driver** | Repair, repaint and tune your car, change its stance, add nitro, make it fly, drive on water or under it, then save it in your garage. |
+| 🌿 **Blunt Session** | Five strains, high thoughts and a hotboxed car. Grow, roll and sell in Weed Empire. |
+| 🌪️ **Chaos** | Tornado, earthquake, car rain, a zombie mode, a black hole, and The Floor Is Lava. |
+| 🔫 **Weapons** | Gravity gun, teleport gun, airstrike gun, explosive bullets, aim help and your own loadout. |
+| 🕶️ **Crew** | Bodyguards with their own convoy, a chauffeur, pets and clones of yourself. |
+| 🎬 **Director** | Weather, time, free cam, animations, and spawned objects and people for your own scenes. |
+
+<p align="center">
+  <img src="docs/img/main-menu.png" width="800" alt="The Quick Menu, Main Menu and Blunt Session pages">
+  <br><br>
+  <img src="docs/img/powers.png" width="800" alt="The Fun & Chaos, Super Heroes and Driving pages">
+  <br>
+  <sub>Pictures and GIF drawn from the menu’s own pages, not captured in the game.</sub>
+</p>
+
+<details>
+<summary><strong>More of what’s inside</strong></summary>
+
+- **You**: God Mode, health and hunger, movement, stealth, a forcefield, and becoming the people and animals near you.
+- **Looks**: wardrobe, tattoos, face editor, body shape, other models and saved outfits.
+- **Quick Menu**: heal, lose the cops, fix your car, or a whole mode in one press, such as Street Racer or Purge Night.
+- **People**: make a crowd dance, freeze it, let it fight, or raise the dead.
+- **Teleport**: your waypoint, clubs, building interiors, secrets, hidden maps and your own saved places.
+- **Money and stats**: cash, bank, and the skills of Jason and Lucia.
+- **Radio**: any song of any station, or your own from `/data/bluntmenu/music`.
+- **On screen**: ESP, FPS, console temperature and fan speed.
+- **Your setup**: 16 themes, your own colors and fonts, size and position, hotkeys, a quick wheel and a search.
+
+</details>
+
+## New in v0.3.6
+
+| | |
+| :--- | :--- |
+| 🦸 **Superman** | Leans the right way instead of doing flips, and flies backwards without turning around. |
+| 🔥 **Iron Man** | He and the jetpack fly like Superman now, with flames at the feet, instead of walking in the air. |
+| 💪 **The Hulk** | Big and muscular. Leaps far and shakes the ground when he lands. |
+| 🦘 **Super jump** | Comes back down in one move. |
+| 🧟 **Raise the dead** | People get up one after another. |
+| 🔎 **Function finder** | It and a list of all options are in Settings. The finder needs firmware below 14.40. |
+| 📦 **Install, update, uninstall** | All three in `BluntMenuInstall.bat`. |
+
+> **Still experimental:** these were tested outside the game only. If one of them acts up for you, tell us on [Discord](https://discord.gg/u4nuxAuG77).
+
+## Installation
+
+> [!IMPORTANT]
+> This is a test build and it can crash the game. Back up your save first, play story mode only and stay offline.
+
+You need a Windows PC on the same network as the PS5.
+
+1. Open the [**latest release**](https://github.com/B1untman420/BluntMenu-PS5/releases/latest), download the **`BluntMenu-PS5-v….zip`** under **Assets** and unzip it. Skip the *Source code* archives and the green *Code* button: the menu isn’t in them.
+2. Jailbreak the PS5 and start its ELF loader. If your jailbreak doesn’t load kstuff-NG and you need it, put its `.elf` (the name starts with `kstuff`) in the unzipped folder. It’s sent first.
+3. Double-click **`BluntMenuInstall.bat`**, type **`1`** and press <kbd>Enter</kbd>. The first time, type the IP address of your PS5.
+4. Start GTA VI **within 2 minutes**, load **Story Mode** and press <kbd>R3</kbd> + <kbd>D-pad Right</kbd>.
+
+The menu is gone when the game closes, so do steps 3 and 4 each time you want to play with it.
+
+## Updating and uninstalling
+
+`BluntMenuInstall.bat` tells you when a new version is out.
+
+| Choice | What it does |
+| :--- | :--- |
+| **1 Install** | Sends the menu to the PS5. |
+| **2 Check for updates** | Downloads the newest version and installs it right away. Your settings stay. |
+| **3 Uninstall** | Deletes the menu’s settings and logs from the PS5. Your songs and game saves stay. |
+
+Each download is checked against the file listed on GitHub before anything is replaced. The menu itself never goes online.
+
+## Controls
+
+| Action | Controller |
+| :--- | :--- |
+| Open or close | <kbd>R3</kbd> + <kbd>D-pad Right</kbd> |
+| Move | <kbd>D-pad Up</kbd> / <kbd>D-pad Down</kbd> |
+| Change a value | <kbd>D-pad Left</kbd> / <kbd>D-pad Right</kbd> |
+| Select | <kbd>Cross</kbd> |
+| Go back | <kbd>Circle</kbd> |
+| Search | <kbd>R3</kbd> |
+| Put an option on the quick wheel | <kbd>Triangle</kbd> |
+| Quick wheel | Hold <kbd>R3</kbd> + <kbd>D-pad Left</kbd> and point with the right stick |
+
+You can walk and drive while the menu is open. The line under the menu says what an option does. The buttons that open it can be changed in **Settings Menu**.
+
+## Troubleshooting
+
+| What happened? | What to check |
+| :--- | :--- |
+| **No answer from the PS5** | Check the IP address, that both are on the same network, and that the ELF loader runs on port `9021`. A wrong address is saved in `ps5-address.txt`: delete that file. |
+| **“This copy of the game needs kstuff”** | Load kstuff-NG v1.06 or newer, then install again. |
+| **“An older menu is still in the game”** | Close GTA VI and start it again. No PS5 restart needed. |
+| **The menu doesn’t open** | Wait until you can walk around in Story Mode, then press <kbd>R3</kbd> + <kbd>D-pad Right</kbd>. |
+| **A row is grey** | That option doesn’t work on your game version or firmware. |
+| **The game crashed** | Copy `/data/bluntmenu/loader.log` from the PS5 before you install again, and send it to us. |
+
+**Still stuck?** [Join Discord](https://discord.gg/u4nuxAuG77) or [open an issue](https://github.com/B1untman420/BluntMenu-PS5/issues). Include the menu version, game version, firmware, what you tried and what happened.
+
+## Credits and licenses
+
+BluntMenu for PS5 is built on [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu) by James St-Pierre, released under the MIT License. Its startup code comes from [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk) by John Törnblom, GPL-3.0 or later.
+
+[MIT license](LICENSE) · [All credits](CREDITS.md)
+
+BluntMenu is an unofficial project. Rockstar Games, Take-Two Interactive and Sony have no affiliation with it and have not endorsed it.
+
+<p align="center">
+  <strong>Enjoying BluntMenu?</strong> Star the repository or share your best moment on <a href="https://discord.gg/u4nuxAuG77">Discord</a>.
+</p>

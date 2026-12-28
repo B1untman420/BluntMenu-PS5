@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="#gameplay">Gameplay</a> &nbsp;·&nbsp;
-  <a href="#new-in-v036">What’s new</a> &nbsp;·&nbsp;
+  <a href="#new-in-v038">What’s new</a> &nbsp;·&nbsp;
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="#updating-and-uninstalling">Updating</a> &nbsp;·&nbsp;
   <a href="#controls">Controls</a> &nbsp;·&nbsp;
@@ -30,8 +30,6 @@
 </p>
 
 > **Compatibility** · Needs a **jailbroken PS5** with an ELF loader on port `9021`, and GTA VI **`01.002.001`** or **`01.003.001`** (`PPSA38500` or `PPSA01547`). On firmware 14.40 or 14.42 with a PSN copy, load [kstuff-NG v1.06](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06) or newer first. The jailbreak and the game don’t come with the menu.
-
-> **The first release is on its way.** Join [Discord](https://discord.gg/u4nuxAuG77) to hear when it’s out.
 
 ## Gameplay
 
@@ -68,7 +66,7 @@
 
 </details>
 
-## New in v0.3.6
+## New in v0.3.8
 
 | | |
 | :--- | :--- |
@@ -77,7 +75,7 @@
 | 💪 **The Hulk** | Big and muscular. Leaps far and shakes the ground when he lands. |
 | 🦘 **Super jump** | Comes back down in one move. |
 | 🧟 **Raise the dead** | People get up one after another. |
-| 🔎 **Function finder** | It and a list of all options are in Settings. The finder needs firmware below 14.40. |
+| 🔎 **Option list** | Settings can write a list of every option and whether it works on your PS5. |
 | 📦 **Install, update, uninstall** | All three in `BluntMenuInstall.bat`. |
 
 > **Still experimental:** these were tested outside the game only. If one of them acts up for you, tell us on [Discord](https://discord.gg/u4nuxAuG77).
@@ -89,7 +87,7 @@
 
 You need a Windows PC on the same network as the PS5.
 
-1. Open the [**latest release**](https://github.com/B1untman420/BluntMenu-PS5/releases/latest), download the **`BluntMenu-PS5-v….zip`** under **Assets** and unzip it. Skip the *Source code* archives and the green *Code* button: the menu isn’t in them.
+1. Open the [**latest release**](https://github.com/B1untman420/BluntMenu-PS5/releases/latest), download the **`BluntMenu-PS5-v….zip`** under **Assets** and unzip it. Skip the *Source code* archives, the *loader-source* zip and the green *Code* button: the menu isn’t in them.
 2. Jailbreak the PS5 and start its ELF loader. If your jailbreak doesn’t load kstuff-NG and you need it, put its `.elf` (the name starts with `kstuff`) in the unzipped folder. It’s sent first.
 3. Double-click **`BluntMenuInstall.bat`**, type **`1`** and press <kbd>Enter</kbd>. The first time, type the IP address of your PS5.
 4. Start GTA VI **within 2 minutes**, load **Story Mode** and press <kbd>R3</kbd> + <kbd>D-pad Right</kbd>.
@@ -140,7 +138,7 @@ You can walk and drive while the menu is open. The line under the menu says what
 
 **The whole reason it made it to Discord: xxxdeity** 💚
 
-BluntMenu for PS5 is built on [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu) by James St-Pierre, released under the MIT License. Its startup code comes from [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk) by John Törnblom, GPL-3.0 or later.
+BluntMenu for PS5 is built on [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu) by James St-Pierre, released under the MIT License. The small loader that starts the menu and the uninstaller use parts of [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk) by John Törnblom and are open source under the GPL-3.0 or later: their source is with each release. The menu itself is a separate work and isn’t open source.
 
 [MIT license](LICENSE) · [All credits](CREDITS.md)
 

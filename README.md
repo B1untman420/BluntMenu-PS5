@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="#gameplay">Gameplay</a> &nbsp;·&nbsp;
-  <a href="#new-in-v036">What’s new</a> &nbsp;·&nbsp;
+  <a href="#new-in-v038">What’s new</a> &nbsp;·&nbsp;
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="#updating-and-uninstalling">Updating</a> &nbsp;·&nbsp;
   <a href="#controls">Controls</a> &nbsp;·&nbsp;
@@ -65,6 +65,16 @@
 - **Your setup**: 16 themes, your own colors and fonts, size and position, hotkeys, a quick wheel and a search.
 
 </details>
+
+## New in v0.3.8
+
+| | |
+| :--- | :--- |
+| 🌙 **Lua Scripts** | Write your own menu in Lua. Drop a `.lua` file in `/data/bluntmenu/lua/` and it becomes a page in the menu, with buttons, toggles, sliders and timers from a sandboxed `blunt.*` API. **Reload scripts** picks up changes without leaving the game. [**Read the Lua guide →**](https://htmlpreview.github.io/?https://github.com/B1untman420/BluntMenu-PS5/blob/main/docs/lua/lua-ps5.html) |
+| 💥 **Kill everybody nearby** | New in Crowd Control: everyone on foot within 35 m drops at once. |
+| 🛠️ **Reliable startup** | The loader was rebuilt so the menu loads into the game cleanly every time. |
+
+> **Still experimental:** these were tested outside the game only. If one of them acts up for you, tell us on [Discord](https://discord.gg/u4nuxAuG77).
 
 ## New in v0.3.6
 

@@ -1,0 +1,76 @@
+BluntMenu PS5 v0.3.8 - test build
+
+YOU NEED
+- Jailbroken PS5 with an ELF loader running on port 9021
+- GTA VI 01.002.001 or 01.003.001 (PPSA38500 or PPSA01547)
+- On firmware 14.40 or 14.42 with a PSN copy: kstuff-NG v1.06 or newer, loaded FIRST
+  https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06
+
+BEFORE YOU START
+- The new parts of v0.3.1 to v0.3.8 have only been tested on a PC, so the game may crash.
+- Back up your save. Story mode only, stay offline.
+- No PS5 restart needed for a new version any more. If an older menu is still in the game, the PS5 tells you to
+  close GTA VI, and the new one takes over by itself. Don't load another menu.
+- Only if the PS5 was off or crashed: jailbreak it again. That part has to be started on the PS5 itself.
+
+START IT
+1. Unzip this folder on a PC on the same network. On 14.40 or 14.42: if your jailbreak does not load kstuff-NG
+   by itself, put its .elf (name starting with "kstuff") in this folder. Otherwise leave it out.
+2. Double-click BluntMenuInstall.bat, type 1 (Install) and press Enter. Do this each time you want to play with the
+   menu. The first time it asks for your PS5's IP address, then it remembers it.
+3. It waits up to 15 minutes for the PS5, so you can run the jailbreak and the ELF loader meanwhile.
+   Then it sends kstuff (if it is in the folder) and the menu by itself.
+4. If the PS5 says an older menu is still in the game, close GTA VI. Then start GTA VI within 2 minutes and load
+   story mode.
+5. Press R3 + D-pad Right.
+
+THE CHOICES IN BluntMenuInstall.bat
+1  Install: sends the menu to the PS5.
+2  Check for updates: if there is a newer version, downloads it and installs it right away. It also tells you by
+   itself when a new version is out.
+3  Uninstall: deletes the menu's settings, logs and lists from the PS5. Copy loader.log first if you still want to send
+   it. The ELF loader has to be running, as for installing. Your game saves stay, and so do songs in
+   /data/bluntmenu/music. The PS5 says when it is done. If your jailbreak starts the menu by itself, take it out there.
+
+PLEASE CHECK THIS FIRST (new in v0.3.8)
+How the menu starts was changed inside, so: does it still load and open in the game? If not, please send loader.log and
+what the PS5 says.
+
+PLEASE TRY (new since v0.3.4)
+A. Superman (Self Menu > Abilities). Hold R1 or press Square twice to take off, left stick flies where you look, L3 is
+   faster, L1 lands. Does he lie flat with the head first now, without flips? The first second of the first flight he
+   leans a little by himself: that is a measurement. Please send loader.log after it, also if it looks right.
+B. Iron Man (Super Heroes): flies like Superman now, with small flames at his feet. Does he still walk in the air?
+C. The Hulk: is he big and muscular? This only works on Jason and Lucia themselves, not on other models. Jump with
+   the stick forward: he leaps far and shakes the ground when he lands. Do his feet stand on the ground?
+D. Super jump: does he come down in one move, without stopping in the air?
+E. Crowd Control > Raise the dead: they get up one after another now. If it crashes, copy loader.log before you
+   send the menu again: the last [revive] line says which step it was.
+
+F. Uninstall (choice 3), once with GTA VI open and once with it closed. What does the PS5 say? Is /data/bluntmenu gone?
+   Then install again: does the menu still work?
+
+ALSO STILL OPEN
+0. New since v0.3.2: send the menu while an older one is running. Does it ask you to close GTA VI, and does the new
+   menu come up after you start the game again?
+1. Vehicle Menu > Paint > Rainbow paint. Can you drive off normally? The paint changes while you stand still.
+   While you drive, a rainbow light shines on the car instead.
+2. Vehicle Menu > Driving > Drive on water. Drive in from a beach. Is the whole car above the water, front too?
+   Do R2, L2 and the left stick work? Then drive back onto land.
+3. Vehicle Menu > Disguise my vehicle, in a helicopter. Take off and fly around. Does the disguise stay on?
+   If something still falls: is it the disguise, or the helicopter itself?
+
+DUMP & FUNCTION FINDER (Settings Menu > Dump & function finder)
+1. Write the option list: works on every firmware and does not touch the game. About a minute. It writes every row
+   of the menu, what it is set to and whether it works, to /data/bluntmenu/options.txt
+2. Find functions: not in this version. The row says so.
+3. Write the dump: values of the game, to loader.log. WARNING: it can crash the game. Save first, then switch on
+   "I saved my game". About half a minute.
+   SIT IN A VEHICLE first, or the six vehicle parts stay empty. Do it while something is wrong, for example while
+   the car sits badly in the water. If it crashes, copy loader.log before you send the menu again.
+
+SEND BACK
+- What worked, what didn't, and any row that is grey
+- If the game crashed: what you pressed last
+- The file /data/bluntmenu/loader.log from the PS5 (also if it worked)
+- options.txt from the same folder, if you made it

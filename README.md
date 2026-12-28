@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="#gameplay">Gameplay</a> &nbsp;·&nbsp;
-  <a href="#new-in-v038">What’s new</a> &nbsp;·&nbsp;
+  <a href="#new-in-v036">What’s new</a> &nbsp;·&nbsp;
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="#updating-and-uninstalling">Updating</a> &nbsp;·&nbsp;
   <a href="#controls">Controls</a> &nbsp;·&nbsp;
@@ -66,7 +66,7 @@
 
 </details>
 
-## New in v0.3.8
+## New in v0.3.6
 
 | | |
 | :--- | :--- |
@@ -87,7 +87,7 @@
 
 You need a Windows PC on the same network as the PS5.
 
-1. Open the [**latest release**](https://github.com/B1untman420/BluntMenu-PS5/releases/latest), download the **`BluntMenu-PS5-v….zip`** under **Assets** and unzip it. Skip the *Source code* archives, the *loader-source* zip and the green *Code* button: the menu isn’t in them.
+1. Open the [**latest release**](https://github.com/B1untman420/BluntMenu-PS5/releases/latest), download the **`BluntMenu-PS5-v….zip`** under **Assets** and unzip it. Skip the *Source code* archives and the green *Code* button: the menu isn’t in them.
 2. Jailbreak the PS5 and start its ELF loader. If your jailbreak doesn’t load kstuff-NG and you need it, put its `.elf` (the name starts with `kstuff`) in the unzipped folder. It’s sent first.
 3. Double-click **`BluntMenuInstall.bat`**, type **`1`** and press <kbd>Enter</kbd>. The first time, type the IP address of your PS5.
 4. Start GTA VI **within 2 minutes**, load **Story Mode** and press <kbd>R3</kbd> + <kbd>D-pad Right</kbd>.
@@ -138,7 +138,7 @@ You can walk and drive while the menu is open. The line under the menu says what
 
 **The whole reason it made it to Discord: xxxdeity** 💚
 
-BluntMenu for PS5 is built on [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu) by James St-Pierre, released under the MIT License. The small loader that starts the menu and the uninstaller use parts of [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk) by John Törnblom and are open source under the GPL-3.0 or later: their source is with each release. The menu itself is a separate work and isn’t open source.
+BluntMenu for PS5 is built on [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu) by James St-Pierre, released under the MIT License. The small loader that starts the menu and the uninstaller use parts of [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk) by John Törnblom and are open source under the GPL-3.0 or later. The source of that open loader is available on request and will be attached to a coming release. The menu itself is a separate work and isn’t open source.
 
 [MIT license](LICENSE) · [All credits](CREDITS.md)
 

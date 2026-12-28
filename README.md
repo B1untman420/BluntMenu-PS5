@@ -138,7 +138,7 @@ You can walk and drive while the menu is open. The line under the menu says what
 
 ## Credits and licenses
 
-**The whole reason it made it to PS5: xxxdeity** 💚
+**The whole reason it made it to Discord: xxxdeity** 💚
 
 BluntMenu for PS5 is built on [OpenLeonidaMenu](https://github.com/jamesst20/OpenLeonidaMenu) by James St-Pierre, released under the MIT License. Its startup code comes from [ps5-payload-sdk](https://github.com/ps5-payload-dev/sdk) by John Törnblom, GPL-3.0 or later.
 

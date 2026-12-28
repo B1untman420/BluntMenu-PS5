@@ -70,8 +70,13 @@
 
 | | |
 | :--- | :--- |
-| 🌙 **Lua Scripts** | Write your own menu in Lua. Drop a `.lua` file in `/data/bluntmenu/lua/` and it becomes a page in the menu, with buttons, toggles, sliders and timers from a sandboxed `blunt.*` API. **Reload scripts** picks up changes without leaving the game. [**Read the Lua guide →**](https://htmlpreview.github.io/?https://github.com/B1untman420/BluntMenu-PS5/blob/main/docs/lua/lua-ps5.html) |
-| 💥 **Kill everybody nearby** | New in Crowd Control: everyone on foot within 35 m drops at once. |
+| 🌙 **Lua Scripts** | **Write your own menu in Lua.** Drop a `.lua` file in `/data/bluntmenu/lua/` and it becomes a page — buttons, toggles, sliders and timers from a sandboxed `blunt.*` API — and **Reload scripts** picks up changes without leaving the game. [**Read the Lua guide →**](https://htmlpreview.github.io/?https://github.com/B1untman420/BluntMenu-PS5/blob/main/docs/lua/lua-ps5.html) |
+| 💥 **Kill everybody nearby** | *Crowd Control* — everybody on foot within 35 m drops. |
+| 🔥 **It rains fire** | *Fun & Chaos* — rockets keep going off on the ground around you; nobody gets the blame. |
+| 🚗 **Blow up nearby cars** | *Fun & Chaos* — every car within 60 m explodes, except the one you’re in. |
+| 🚀 **Launch nearby cars** | *Fun & Chaos* — throws every car within 60 m into the air, except the one you’re in. |
+| 🧼 **Stay clean** | *Driving* — washes your vehicle about once a second so it never looks dirty. |
+| 🔧 **Keep it fixed** | *Driving* — repairs your vehicle as you drive; turn God mode off to use it. |
 | 🛠️ **Reliable startup** | The loader was rebuilt so the menu loads into the game cleanly every time. |
 
 > **Still experimental:** these were tested outside the game only. If one of them acts up for you, tell us on [Discord](https://discord.gg/u4nuxAuG77).

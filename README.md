@@ -84,6 +84,7 @@ A fix for characters that looked broken in the Model Changer, and a quick way to
 | 🦌 **World events** (new) | *World Menu > Special events > World events*: an animal invasion that keeps sending wildlife into the streets, a weather roll that turns the sky over on its own, and a held thunderstorm with the city lights flickering. One button stops them all. |
 | 🏎️ **Drivetrain tacho** (new, for show) | *Vehicle Menu > Driving*: a rev counter and gear worked out from your speed, with a gearbox, redline and top speed you can set. It only shows on screen, it does not change how the car drives. |
 | 🏷️ **Find the chapter tags** (new, for testers) | *Blunt Menu > Dump game values*: scans the game's memory for the story chapter markers and writes where they are to the log, to help build a chapter skip. It changes nothing in the game. |
+| 🎨 **Cleaner layout** (new) | Same green theme, tidier look: a bright bar marks the selected row, a line sits under the title, the parent page shows on the left so you always know where you are, and section headings read as small caps. |
 
 > **Still experimental:** tested outside the game only. If something acts up, tell us on [Discord](https://discord.gg/u4nuxAuG77).
 

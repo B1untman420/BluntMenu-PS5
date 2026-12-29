@@ -33,6 +33,10 @@ THE CHOICES IN BluntMenuInstall.bat
    /data/bluntmenu/music. The PS5 says when it is done. If your jailbreak starts the menu by itself, take it out there.
 
 PLEASE CHECK THIS FIRST (new and fixed in v0.4.1)
+Settings Menu > Close GTA VI now (if closing takes a minute and ends in error CE-108255-1)
+- Save, then press it twice. How many seconds until the game is gone? Does the error still come?
+- If a message says the PS5 is still closing the game, wait up to 3 minutes for the next message.
+- Send me /data/bluntmenu/loader.log either way, and the older log next to it.
 Vehicle Menu > License Plate Menu
 - Get in a car and choose Custom plate name. Does your name show on the front and back plates?
 - Turn on "On every vehicle I get in" and take another car. Does it get your plate too? Does it stay on?

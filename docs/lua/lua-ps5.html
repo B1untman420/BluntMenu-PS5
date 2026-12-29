@@ -85,9 +85,9 @@
 </header>
 <main class="wrap">
 <h1 id="lua-menus-ps5">Lua Menus (PS5)</h1>
-<p>Make your own BluntMenu menus in Lua: buttons, switches, finding and changing things in the world. No compiler, no restart. This is the manual for the <strong>PS5 build (BluntMenu PS5 v0.3.9)</strong>. It shares the PC menu&#x27;s Lua, so most PC scripts run as they are — but some parts are not wired up on the console yet, and those are marked <strong>(not on PS5 yet)</strong> below.</p>
-<blockquote><strong>This manual is for v0.3.9.</strong> In v0.3.8 and older, <code>blunt.player</code>, <code>blunt.nearby</code>, <code>blunt.world</code>, spawning, <code>blunt.start</code> / <code>wait</code> and <code>blunt.aim</code> do not work yet.</blockquote>
-<div class="toc"><ul><li><a href="#start-here">Start here</a></li><li><a href="#the-header">The header</a></li><li><a href="#menus-and-rows">Menus and rows</a></li><li><a href="#time-waiting-and-events">Time, waiting and events</a></li><li><a href="#messages-and-saving">Messages and saving</a></li><li><a href="#you">You</a></li><li><a href="#finding-things">Finding things</a></li><li><a href="#things-peds-vehicles-objects">Things: peds, vehicles, objects</a></li><li><a href="#the-world">The world</a></li><li><a href="#limits-and-what-a-script-cant-do">Limits, and what a script can&#x27;t do</a></li><li><a href="#not-on-ps5-yet">Not on PS5 yet</a></li><li><a href="#when-it-doesnt-work">When it doesn&#x27;t work</a></li></ul></div>
+<p>Make your own BluntMenu menus in Lua: buttons, switches, finding and changing things in the world. No compiler, no restart. This is the manual for the <strong>PS5 build (BluntMenu PS5 v0.4.0)</strong>. It shares the PC menu&#x27;s Lua, so most PC scripts run as they are — but some parts are not wired up on the console yet, and those are marked <strong>(not on PS5 yet)</strong> below.</p>
+<blockquote><strong>This manual is for v0.4.0.</strong> <code>blunt.hexmp</code> is new in it. In v0.3.8 and older, <code>blunt.player</code>, <code>blunt.nearby</code>, <code>blunt.world</code>, spawning, <code>blunt.start</code> / <code>wait</code> and <code>blunt.aim</code> do not work yet.</blockquote>
+<div class="toc"><ul><li><a href="#start-here">Start here</a></li><li><a href="#the-header">The header</a></li><li><a href="#menus-and-rows">Menus and rows</a></li><li><a href="#time-waiting-and-events">Time, waiting and events</a></li><li><a href="#messages-and-saving">Messages and saving</a></li><li><a href="#you">You</a></li><li><a href="#finding-things">Finding things</a></li><li><a href="#things-peds-vehicles-objects">Things: peds, vehicles, objects</a></li><li><a href="#the-world">The world</a></li><li><a href="#hexmp-players-and-network">HexMP: players and network</a></li><li><a href="#limits-and-what-a-script-cant-do">Limits, and what a script can&#x27;t do</a></li><li><a href="#not-on-ps5-yet">Not on PS5 yet</a></li><li><a href="#when-it-doesnt-work">When it doesn&#x27;t work</a></li></ul></div>
 <h2 id="start-here">Start here</h2>
 <ol><li>Make a text file <code>My Menu.lua</code> and put it in <code>/data/bluntmenu/lua</code> on the console.</li></ol>
 <pre><code class="lang-lua">-- name: My Menu
@@ -169,6 +169,47 @@ blunt.spawn.clear()   -- removes what this script spawned</code></pre>
 <table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>blunt.world.time()</code>, <code>blunt.world.setTime(hour, minute)</code></td><td>the game&#x27;s clock</td></tr><tr><td><code>blunt.world.setWeather(name)</code></td><td>a name like <code>&quot;sunny&quot;</code>, <code>&quot;rain&quot;</code>, <code>&quot;thunderstorm&quot;</code>; returns false if there&#x27;s none like it</td></tr><tr><td><code>blunt.world.explosion(x, y, z, power)</code></td><td>power 0 to 3</td></tr><tr><td><code>blunt.world.ground(x, y, z)</code></td><td>the height of the ground below that place</td></tr><tr><td><code>blunt.world.distance(x1, y1, z1, x2, y2, z2)</code></td><td>metres</td></tr></tbody></table>
 <p><code>world.gameSpeed(0.1 to 1)</code> slows the game down until the script is reloaded; 1 is normal. Without a number it gives the speed the script asked for.</p>
 <p>Not on PS5 yet: <code>world.setGravity</code>, <code>world.fire</code>.</p>
+<h2 id="hexmp-players-and-network">HexMP: players and network</h2>
+<p>When <strong>HexMP</strong> (multiplayer) runs in the same game, a script can see the players on the server, use the chat, and talk to the server&#x27;s own scripts. It needs a HexMP version that knows how to talk to menus. Without HexMP nothing breaks: lists are empty, and the rest gives <code>false</code> or nil.</p>
+<p>Everything is in <code>blunt.hexmp</code>; plain <code>hexmp</code> is the same table.</p>
+<table><thead><tr><th>Call</th><th></th></tr></thead><tbody><tr><td><code>blunt.hexmp.available()</code></td><td>HexMP is in the game</td></tr><tr><td><code>blunt.hexmp.connected()</code></td><td>you are on a server</td></tr><tr><td><code>blunt.hexmp.server()</code></td><td>the name of the server</td></tr><tr><td><code>blunt.hexmp.count()</code></td><td>how many play there, with you</td></tr><tr><td><code>blunt.hexmp.players()</code></td><td>a list of players, 48 at most</td></tr><tr><td><code>blunt.hexmp.player(id)</code></td><td>one of them, or nil</td></tr><tr><td><code>blunt.hexmp.me()</code></td><td>you</td></tr><tr><td><code>blunt.hexmp.say(text)</code></td><td>writes in the chat, 123 letters at most; server commands such as <code>/help</code> work too</td></tr><tr><td><code>blunt.hexmp.onChat(function(from, text) end)</code></td><td>runs for each new line in the chat</td></tr><tr><td><code>blunt.hexmp.emit(name, ...)</code></td><td>sends an event to the server</td></tr><tr><td><code>blunt.hexmp.on(name, function(...) end)</code></td><td>runs when the server sends that event</td></tr></tbody></table>
+<p><strong>A player</strong> is a table with what was known at that moment. Ask again for something newer.</p>
+<table><thead><tr><th>Field</th><th></th></tr></thead><tbody><tr><td><code>id</code>, <code>name</code></td><td>the number on the server, and the name</td></tr><tr><td><code>kills</code>, <code>deaths</code>, <code>ping</code></td><td>from the leaderboard; ping in milliseconds</td></tr><tr><td><code>me</code></td><td>true for you</td></tr><tr><td><code>near</code></td><td>true within about 400 metres. Only then are the fields below there</td></tr><tr><td><code>x</code>, <code>y</code>, <code>z</code>, <code>distance</code></td><td>where they are, and how far from you in metres</td></tr><tr><td><code>dead</code>, <code>driving</code>, <code>aiming</code></td><td>true or false</td></tr><tr><td><code>ped</code></td><td>their body in your game, or nil. You can look at it (<code>ped:position()</code>, <code>ped:speed()</code>), but not change it</td></tr></tbody></table>
+<p><strong>A player list with a chat row.</strong> Save it as <code>/data/bluntmenu/lua/players.lua</code>:</p>
+<pre><code class="lang-lua">local m = blunt.menu(&#x27;HexMP players&#x27;, &#x27;who is on the server&#x27;)
+
+m:text(&#x27;Server&#x27;, function()
+  if not hexmp.connected() then return &#x27;not connected&#x27; end
+  return hexmp.server() .. &#x27; (&#x27; .. hexmp.count() .. &#x27;)&#x27;
+end)
+m:button(&#x27;Say hello&#x27;, &#x27;writes in the chat&#x27;, function()
+  if not hexmp.say(&#x27;Hello everyone!&#x27;) then blunt.notify(&#x27;Not sent&#x27;) end
+end)
+
+for i = 1, 24 do
+  m:text(&#x27;Player &#x27; .. i, function()
+    local p = hexmp.players()[i]
+    if not p then return &#x27;-&#x27; end
+    local far = p.distance and math.floor(p.distance) .. &#x27; m&#x27; or &#x27;far away&#x27;
+    return p.name .. &#x27;  &#x27; .. (p.me and &#x27;you&#x27; or far)
+  end)
+end
+
+hexmp.onChat(function(from, text)
+  if from ~= &#x27;&#x27; then blunt.notify(from .. &#x27;: &#x27; .. text) end
+end)</code></pre>
+<p><strong>Events</strong> are for a server that has its own script. They are the server&#x27;s <code>RegisterNetEvent</code> and <code>TriggerClientEvent</code>:</p>
+<pre><code class="lang-lua">-- in your menu, on the PS5
+local m = blunt.menu(&#x27;Server shop&#x27;)
+m:button(&#x27;Ask the price&#x27;, &#x27;&#x27;, function() hexmp.emit(&#x27;shop:ask&#x27;, &#x27;pistol&#x27;) end)
+hexmp.on(&#x27;shop:price&#x27;, function(item, price) blunt.notify(item .. &#x27; costs $&#x27; .. price) end)
+
+-- in the server&#x27;s resource
+RegisterNetEvent(&#x27;shop:ask&#x27;, function(item)
+  TriggerClientEvent(&#x27;shop:price&#x27;, source, item, 500)
+end)</code></pre>
+<p>You can send nil, true, false, numbers, text and tables, 1 KB for one event. Names that start with <code>sixm:</code> belong to HexMP. <code>say</code> and <code>emit</code> give <code>true</code> when it was sent. They give <code>false</code> when you are not on a server or send too fast: 2 chat lines in 2 seconds, 10 events in a second.</p>
+<p><strong>For server owners:</strong> anybody can send any event from a script like this. Check in the server&#x27;s script what a player asks for, and never let the player name a price or an amount.</p>
 <h2 id="limits-and-what-a-script-cant-do">Limits, and what a script can&#x27;t do</h2>
 <p>A script gets the <code>blunt</code> table and the harmless part of Lua 5.4: <code>string</code>, <code>table</code>, <code>math</code>, <code>utf8</code>, <code>coroutine</code>, and basics like <code>pairs</code>, <code>pcall</code> and <code>load</code>. There are <strong>no files, no internet, no programs, no <code>require</code>, and no direct game natives</strong>: <code>io</code>, <code>os</code>, <code>debug</code> and <code>package</code> don&#x27;t exist.</p>
 <p>A script from a stranger still plays with your game: it can blow up and teleport you. If you don&#x27;t like what one does, don&#x27;t run it.</p>
@@ -181,7 +222,7 @@ blunt.spawn.clear()   -- removes what this script spawned</code></pre>
 <h2 id="when-it-doesnt-work">When it doesn&#x27;t work</h2>
 <p>An error stops only that script. <strong>Lua Scripts</strong> shows it; the reason is also in BluntMenu&#x27;s log. Fix the file and press <strong>Reload scripts</strong>.</p>
 <table><thead><tr><th>It says</th><th>It means</th></tr></thead><tbody><tr><td><code>attempt to index a nil value</code></td><td>the thing isn&#x27;t there. <code>blunt.player.vehicle()</code> is nil on foot: check with <code>if car then</code></td></tr><tr><td><code>... is not available on PS5 yet</code></td><td>see <a href="#not-on-ps5-yet">Not on PS5 yet</a>; use another way or leave it out</td></tr><tr><td><code>it took too long (an endless loop?)</code></td><td>a loop never ends — a call may run only so many steps</td></tr><tr><td><code>calling &#x27;button&#x27; on bad self</code></td><td><code>menu.button(...)</code> with a dot: it&#x27;s a colon, <code>menu:button(...)</code></td></tr></tbody></table>
-<footer>BluntMenu Lua manual &middot; PS5 build v0.3.9</footer>
+<footer>BluntMenu Lua manual &middot; PS5 build v0.4.0</footer>
 </main>
 </body>
 </html>

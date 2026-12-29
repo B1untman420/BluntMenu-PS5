@@ -1,4 +1,4 @@
-BluntMenu PS5 v0.3.9 - test build
+BluntMenu PS5 v0.4.0 - test build
 
 YOU NEED
 - Jailbroken PS5 with an ELF loader running on port 9021
@@ -7,7 +7,7 @@ YOU NEED
   https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06
 
 BEFORE YOU START
-- The new parts of v0.3.1 to v0.3.9 have only been tested on a PC, so the game may crash.
+- The new parts of v0.3.1 to v0.4.0 have only been tested on a PC, so the game may crash.
 - Back up your save. Story mode only, stay offline.
 - No PS5 restart needed for a new version any more. If an older menu is still in the game, the PS5 tells you to
   close GTA VI, and the new one takes over by itself. Don't load another menu.
@@ -32,7 +32,92 @@ THE CHOICES IN BluntMenuInstall.bat
    it. The ELF loader has to be running, as for installing. Your game saves stay, and so do songs in
    /data/bluntmenu/music. The PS5 says when it is done. If your jailbreak starts the menu by itself, take it out there.
 
-PLEASE CHECK THIS FIRST (new in v0.3.9)
+PLEASE CHECK THIS FIRST (new in v0.4.0)
+Self Menu > Player Model Menu > Model Changer: women looked wrong on Jason (arms, face, hair), and men on Lucia.
+- Somebody whose looks do not fit your body now gives you a whole new body. Play as Jason and pick a few women, then as
+  Lucia and pick a few men. Are the arms, the face and the hair right now?
+- "Back to my character": are you back in the same place, with your own clothes and weapons?
+- Missions, the phone and shops may not work in a whole new body. Go back to your character for them. Somebody who fits
+  your body still only changes your looks, so those keep working.
+- Die once in a new body. Do you become your own character again, and does the game go on normally?
+- "Change only my looks" gives the old way back. If somebody still looks wrong, send me the name and whether you were
+  Jason or Lucia.
+The menu was reported to run on firmware 13.60 as well.
+
+STRETCHED RES (Misc Menu > View & Camera > Player Camera > Stretched res)
+- Try 4:3, 5:4, 16:10 and Custom. Do people look wider, with the whole screen filled and no black bars?
+- Do the menu, HUD, text and minimap stay as they were? Do shots land on the crosshair?
+- Turn on ESP: do boxes and names still sit on people, near the middle and at the sides?
+- Look at the sides of the screen while turning: does anything pop in or out, or do shadows look wrong?
+- Try it with Field of view, Driving camera, first person, scoped aiming, the free camera, a cutscene and the pause menu.
+- Put it on Off: is the picture normal at once? Restart the game with it on: is it still on?
+- On 01.003.001: is the row grey or does it work? Send the log either way (lines with "stretch:").
+
+SAVE STATES (Self Menu > Save States) - new in v0.4.0
+- Three slots. "Save here" keeps your spot, health, wanted stars and the time. "Load it" (press twice) teleports you
+  back and puts them back. "What is in them" shows what each slot holds.
+- The slots empty when you close the game (saving to the PS5 disk comes later). Your car, guns and clothes are NOT kept
+  yet. Does the load put you back in the right place, with the right health, stars and time of day?
+
+SAFE HOUSES (Misc Menu > Missions > Restore safe houses) - EXPERIMENTAL, new in v0.4.0
+- The story burns Jason's first home and takes the later ones away. This tries to switch them back on. Press twice.
+- MAKE A SAVE OF YOUR OWN FIRST. Then go to each safe house: is there a map icon, can you sleep in the bed and use the
+  wardrobe? Does the house stand again, or is it still gone?
+- It may only bring back the icon and not the whole house: the rest lives in parts of the save the menu cannot reach
+  from inside the game. Tell me exactly what came back, and send loader.log.
+- Skipping the story now also marks each skipped mission as fully played (open as well as done), the way a real save is.
+
+PHOTO MODE (Misc Menu > View & Camera > Photo Mode) - new in v0.4.0
+- "Photo Mode" turns on a free camera and holds the action still. Left stick moves, right stick turns, R1 up, L1 down,
+  L3 to go faster. Square lands your character where the camera is.
+- Press the Create button on the controller to save the picture. Does the camera move smoothly, and does the world stay
+  loaded around it?
+- "Hold the action still" off: people and traffic keep moving while you set up the shot. Does it?
+- For the look, the Clean Picture and Screen Effects pages still work while Photo Mode is on.
+
+WORLD EVENTS (World Menu > Special events > World events) - new in v0.4.0
+- "Animal invasion": wild animals keep appearing around you and wander off. Set "How many at once" and "How fast they
+  come". Do animals show up and walk around? Do they stop coming when you turn it off?
+- "Weather roll": the weather keeps turning over to the next kind on its own (Slow or Fast). Does the sky change by
+  itself over a few minutes?
+- "Thunderstorm": holds a thunderstorm with the city lights flickering. Does it stay, and do the lights flicker?
+- "Stop all events" turns them all off and clears the animals. Does everything stop?
+
+DRIVETRAIN TACHO (Vehicle Menu > Driving > Drivetrain) - new in v0.4.0, for show only
+- The game does not tell the menu the real engine speed, so this works out a gear and a rev counter from how fast you
+  drive. It does NOT change how the car drives.
+- "Tacho + gear" On: a rev bar and a gear number show on the right while you drive. Pick "Gearbox" (4 to 8 gears),
+  "Redline" and "Top speed". Does the bar fill up and drop when the gear changes? Does the gear count up as you speed up?
+- Does it line up roughly with the car's own feel, or is the top speed way off for your car?
+
+FIND THE CHAPTER TAGS (Blunt Menu > Dump game values > Find the chapter tags) - new in v0.4.0, for me
+- This scans the game's memory for the story chapter markers and writes where each one is to loader.log. It does not
+  change anything.
+- Press it once while in the world. When "Chapter tags" shows a number, send me loader.log: the lines start with
+  [tags] and give each address. This is what I need to build the chapter skip. If it says "no memory map", tell me.
+
+TAKING CLOTHES OFF (Self Menu > Player Model Menu > Wardrobe Menu > Take off)
+- The list left out trousers, shirts for women, and story clothes. Is everything you wear in it now?
+- "Take off everything" goes down to the underwear. Does it, for Jason and for Lucia? Does "Undo last change" put it all
+  back?
+- If clothes come back by themselves, send loader.log. The lines with "clothes:" say so.
+
+LUA MENUS FOR HEXMP
+- Lua scripts can see the players, use the chat and talk to the server: docs/lua on GitHub, "HexMP: players and network".
+- Needs HexMP for PS5 0.1.4 or newer. The log says "hexmp: found" when the two know each other.
+
+CLOSING THE GAME TAKES A MINUTE AND ENDS IN AN ERROR (01.002.001 and 01.002.002)
+- SAVE YOUR GAME, then Settings Menu > "Close GTA VI now", and press it twice. If the game still hangs after 10
+  seconds, it is ended. How long did it take, and did you still get an error?
+- Closing it from the PS5's own menu is as slow as before. Please do that once too, wait until it is done, and send
+  loader.log before you send the menu again. The lines with "close:" say how long the PS5 needed.
+
+IF THE MENU DOES NOT OPEN
+- Push the right stick in until it clicks (R3), keep it pushed in, then press D-pad Right. In story mode, not paused.
+- Use one controller. Switch others off, and don't load another menu or overlay.
+- Still nothing? Try the buttons a few times, then send me loader.log. The lines with [pad] say how far they got.
+
+PLEASE CHECK (new in v0.3.9)
 Game version 01.002.002 (new): the menu has started there on firmware 14.23. Back up your save first.
 Stats Menu > Cash:
 - "Money drop": pick the amount, press Cross: six pieces of cash land around you, each worth that much when you

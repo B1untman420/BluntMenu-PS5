@@ -66,6 +66,27 @@
 
 </details>
 
+## New in v0.4.0
+
+A fix for characters that looked broken in the Model Changer, and a quick way to close the game.
+
+| | |
+| :--- | :--- |
+| 🧍 **Model Changer fixed** | *Player Model Menu*: women on Jason and men on Lucia had wrong arms, faces and hair. You now get a whole new body when somebody’s looks don’t fit yours. Choose **Back to my character** before missions, the phone or shops. |
+| 👕 **Take off fixed** | *Wardrobe Menu > Take off* now lists everything you wear, trousers, shirts and story clothes too. **Take off everything** goes down to the underwear, and **Undo last change** puts it all back. |
+| 💾 **Save States** (new) | *Self Menu > Save States*: three slots keep your spot, health, wanted stars and the time. Load one to jump back. They last until you close the game. |
+| 🏠 **Restore safe houses** (new, experimental) | *Misc Menu > Missions*: tries to switch the story safe houses back on after the story takes them. Make a save first, then check the map icon and the bed at each house. It may only bring back part of it. |
+| 📺 **Stretched res** (new) | *Misc Menu > View & Camera > Player Camera*: 4:3, 5:4, 16:10 or your own amount. The picture fills the whole screen and people look wider, like stretched in shooters. It only changes the picture, it gives no extra FPS. On game version 01.003.001 the row may be grey. |
+| 🌐 **Lua menus for HexMP** (new) | Lua scripts can now see the players on a HexMP server, use the chat and talk to the server’s own scripts. It needs HexMP for PS5 0.1.4 or newer. How to is in the [Lua manual](https://github.com/B1untman420/BluntMenu-PS5/tree/main/docs/lua). |
+| 🚪 **Close GTA VI now** (new) | *Settings Menu*: for when the game takes a minute to close and then shows an error. Save your game first, then press it twice. If the game still hangs after 10 seconds, the menu ends it for you. |
+| 🎭 **Change only my looks** (new switch) | *Player Model Menu*: always keeps your own body, the way it worked before. Looks made for another body can still look wrong with it on. |
+| 📸 **Photo Mode** (new) | *Misc Menu > View & Camera > Photo Mode*: a free camera that holds the action still. Fly it with the sticks, press **Create** on the controller to save the picture, and tune the look with the Clean Picture and Screen Effects pages. |
+| 🦌 **World events** (new) | *World Menu > Special events > World events*: an animal invasion that keeps sending wildlife into the streets, a weather roll that turns the sky over on its own, and a held thunderstorm with the city lights flickering. One button stops them all. |
+| 🏎️ **Drivetrain tacho** (new, for show) | *Vehicle Menu > Driving*: a rev counter and gear worked out from your speed, with a gearbox, redline and top speed you can set. It only shows on screen, it does not change how the car drives. |
+| 🏷️ **Find the chapter tags** (new, for testers) | *Blunt Menu > Dump game values*: scans the game's memory for the story chapter markers and writes where they are to the log, to help build a chapter skip. It changes nothing in the game. |
+
+> **Still experimental:** tested outside the game only. If something acts up, tell us on [Discord](https://discord.gg/u4nuxAuG77).
+
 ## New in v0.3.9
 
 A whole new Mayhem page, 13 new gun modes, and support for game version 01.002.002.

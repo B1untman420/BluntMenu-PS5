@@ -1,4 +1,4 @@
-BluntMenu PS5 v0.4.0 - test build
+BluntMenu PS5 v0.4.1 - test build
 
 YOU NEED
 - Jailbroken PS5 with an ELF loader running on port 9021
@@ -7,7 +7,7 @@ YOU NEED
   https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06
 
 BEFORE YOU START
-- The new parts of v0.3.1 to v0.4.0 have only been tested on a PC, so the game may crash.
+- The new parts of v0.3.1 to v0.4.1 have only been tested on a PC, so the game may crash.
 - Back up your save. Story mode only, stay offline.
 - No PS5 restart needed for a new version any more. If an older menu is still in the game, the PS5 tells you to
   close GTA VI, and the new one takes over by itself. Don't load another menu.
@@ -32,7 +32,20 @@ THE CHOICES IN BluntMenuInstall.bat
    it. The ELF loader has to be running, as for installing. Your game saves stay, and so do songs in
    /data/bluntmenu/music. The PS5 says when it is done. If your jailbreak starts the menu by itself, take it out there.
 
-PLEASE CHECK THIS FIRST (new in v0.4.0)
+PLEASE CHECK THIS FIRST (fixed in v0.4.1)
+Bodyguard Menu > Convoy > Follow my car in their own
+- Spawn 2 to 4 bodyguards, get in a car and turn it on. Do they get in their own car once and stay in it?
+- Get out, walk around, get back in. Do they go to their own car again, and not to yours first?
+- Turn "Follow me" off and on while they drive. Do they stay in their car?
+Bodyguard Menu > Formation
+- Try each one. Stand still and turn around: do they stay where they are? Walk and run: do they keep their places?
+- Get in a car with a formation on (Convoy off): do they get in with you?
+Bodyguard Menu > Chauffeur
+- Call one, then set a waypoint, also with Teleport Menu > Auto teleport to waypoint on. Do they drive you there?
+- Try a car with two seats and one with four. Does Jason or Lucia leave the chauffeur alone?
+- If you still get teleported or they get thrown out: send me loader.log and the name of the car.
+
+ALSO CHECK (new in v0.4.0)
 Self Menu > Player Model Menu > Model Changer: women looked wrong on Jason (arms, face, hair), and men on Lucia.
 - Somebody whose looks do not fit your body now gives you a whole new body. Play as Jason and pick a few women, then as
   Lucia and pick a few men. Are the arms, the face and the hair right now?

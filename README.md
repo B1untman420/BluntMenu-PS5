@@ -66,6 +66,19 @@
 
 </details>
 
+## New in v0.4.1
+
+Fixes for bodyguards and the chauffeur.
+
+| | |
+| :--- | :--- |
+| 🚗 **Convoy fixed** | *Bodyguard Menu > Convoy*: bodyguards in their own car kept jumping between your car and theirs, with broken animations. They now get in their own car and stay there. |
+| 🛡️ **Formations fixed** | *Bodyguard Menu > Formation*: they ran circles around you. They now keep their places, follow the way you walk, and stay put while you only look around. |
+| 🧭 **Chauffeur drives you** | *Bodyguard Menu > Chauffeur*: with *Auto teleport to waypoint* on, a new waypoint teleported you there. It now waits while a chauffeur or auto-drive takes you. |
+| 💺 **Chauffeur keeps the wheel** | Jason or Lucia could slide over and throw the chauffeur out, mostly in cars with two seats. You now stay in your seat. *Send away* gives you the wheel back. |
+
+> **Still experimental:** tested outside the game only. If something acts up, tell us on [Discord](https://discord.gg/u4nuxAuG77).
+
 ## New in v0.4.0
 
 A fix for characters that looked broken in the Model Changer, and a quick way to close the game.

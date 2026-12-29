@@ -18,7 +18,7 @@
 
 <p align="center">
   <a href="#gameplay">Gameplay</a> &nbsp;·&nbsp;
-  <a href="#new-in-v038">What’s new</a> &nbsp;·&nbsp;
+  <a href="#new-in-v039">What’s new</a> &nbsp;·&nbsp;
   <a href="#installation">Installation</a> &nbsp;·&nbsp;
   <a href="#updating-and-uninstalling">Updating</a> &nbsp;·&nbsp;
   <a href="#controls">Controls</a> &nbsp;·&nbsp;
@@ -29,7 +29,7 @@
   <img src="docs/img/demo.gif" width="800" alt="Going through the Main Menu, Super Heroes, Abilities and Fun & Chaos">
 </p>
 
-> **Compatibility** · Needs a **jailbroken PS5** with an ELF loader on port `9021`, and GTA VI **`01.002.001`** or **`01.003.001`** (`PPSA38500` or `PPSA01547`). On firmware 14.40 or 14.42 with a PSN copy, load [kstuff-NG v1.06](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06) or newer first. The jailbreak and the game don’t come with the menu.
+> **Compatibility** · Needs a **jailbroken PS5** with an ELF loader on port `9021`, and GTA VI **`01.002.001`**, **`01.002.002`** (new in v0.3.9) or **`01.003.001`** (`PPSA38500` or `PPSA01547`). On firmware 14.40 or 14.42 with a PSN copy, load [kstuff-NG v1.06](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06) or newer first. The jailbreak and the game don’t come with the menu.
 
 ## Gameplay
 
@@ -65,6 +65,26 @@
 - **Your setup**: 16 themes, your own colors and fonts, size and position, hotkeys, a quick wheel and a search.
 
 </details>
+
+## New in v0.3.9
+
+A whole new Mayhem page, 13 new gun modes, and support for game version 01.002.002.
+
+| | |
+| :--- | :--- |
+| 🎮 **Game version 01.002.002** | The menu now runs on this version too, next to 01.002.001 and 01.003.001. |
+| 🔥 **Mayhem** (new page) | **Gas Trail**: pour a line of gas, light one end, watch it run. **SWAT Drop**: your own team flies in and fights for you. **Hacker Mode**: aim at cars, people, lights and doors and take them over: drive a car from where you stand, look through security cameras, switch single lamps, run the traffic lights, start a party. **Matrix Dodge**: time slows down and bullets miss. **Ride Any Animal**: gators, sharks, bears and more. **Raise The Dead**: now also only the people you shot. |
+| 🔫 **New gun modes** | *Weapon Menu* — Portal, Black hole, Cable, Swap places, Erase, Freeze, Float, Ragdoll, Money, Shrink, Grow, Paintball and a Prop gun with 11 things to fire, plus **Ricochet bullets** and **Bullet camera**. Erase makes trees, walls, cars and people vanish; **Put everything back** restores the map (trees and walls: 01.002.001 and 01.002.002 only for now). |
+| 🎯 **Every shot counts** | Gun modes, special bullets and impact effects now follow every single shot. Portals work indoors, you can look out of the other one, and the Grapple gun pulls people and cars to you. |
+| 🌿 **Real weed plants** | *Weed Empire* — your crop is now real cannabis plants instead of only lights: two potted plants, a field plant and a branch. Put up to 40 more down as decoration. |
+| 🎯 **Better ESP boxes** | *ESP Menu* — boxes use the real size of each vehicle and follow the body of each person. |
+| 📜 **More Lua** | Scripts can spawn, wait, aim, give weapons, slow the game down and make people drive, flee or wander. `blunt.player`, `blunt.nearby` and `blunt.world` work now. |
+| 💵 **Money drop** | *Stats → Cash* — scatters six pieces of cash around you; walk over each one to get the amount you set. **Money drop loop** keeps it raining as fast as you pick it up. **Remove dropped cash** clears what’s left. |
+| 🌈 **Underglow** | *Vehicle → Controls* — lights under any car, no neon kit needed: Solid in 14 colours, Rainbow, Pulsing, Around and Police, with speed and brightness. Replaces Rainbow neon. |
+| ⏭️ **Skip the story to here** | *Missions* — open any story mission and pick it as your chapter: everything before it counts as fully played, and the old calls and markers for those missions are switched off, so it’s the next one to play. Make a save of your own first. |
+| ⏭️ **Skip this story mission** | *Missions* — marks the next story mission done so you can race through the story to the end; press it again and again. Make a save of your own first. |
+
+> **Still experimental:** tested outside the game only. If something acts up, tell us on [Discord](https://discord.gg/u4nuxAuG77).
 
 ## New in v0.3.8
 

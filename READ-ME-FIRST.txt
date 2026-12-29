@@ -1,13 +1,13 @@
-BluntMenu PS5 v0.3.8 - test build
+BluntMenu PS5 v0.3.9 - test build
 
 YOU NEED
 - Jailbroken PS5 with an ELF loader running on port 9021
-- GTA VI 01.002.001 or 01.003.001 (PPSA38500 or PPSA01547)
+- GTA VI 01.002.001, 01.002.002 or 01.003.001 (PPSA38500 or PPSA01547)
 - On firmware 14.40 or 14.42 with a PSN copy: kstuff-NG v1.06 or newer, loaded FIRST
   https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06
 
 BEFORE YOU START
-- The new parts of v0.3.1 to v0.3.8 have only been tested on a PC, so the game may crash.
+- The new parts of v0.3.1 to v0.3.9 have only been tested on a PC, so the game may crash.
 - Back up your save. Story mode only, stay offline.
 - No PS5 restart needed for a new version any more. If an older menu is still in the game, the PS5 tells you to
   close GTA VI, and the new one takes over by itself. Don't load another menu.
@@ -32,9 +32,87 @@ THE CHOICES IN BluntMenuInstall.bat
    it. The ELF loader has to be running, as for installing. Your game saves stay, and so do songs in
    /data/bluntmenu/music. The PS5 says when it is done. If your jailbreak starts the menu by itself, take it out there.
 
-PLEASE CHECK THIS FIRST (new in v0.3.8)
-How the menu starts was changed inside, so: does it still load and open in the game? If not, please send loader.log and
-what the PS5 says.
+PLEASE CHECK THIS FIRST (new in v0.3.9)
+Game version 01.002.002 (new): the menu has started there on firmware 14.23. Back up your save first.
+Stats Menu > Cash:
+- "Money drop": pick the amount, press Cross: six pieces of cash land around you, each worth that much when you
+  walk over it. "Money drop loop" (switch) keeps doing it as fast as you pick the cash up. "Remove dropped cash"
+  takes away what still lies there. Does the cash show, does the money come when you walk over it?
+Weapon Menu > Gun modes and aim (new, please try each one):
+- "Gun mode": Portal, Black hole, Cable, Swap places, Erase, Freeze, Float, Ragdoll, Money. Grapple pulls a person or a
+  car to you when you hit one, and pulls you to the place otherwise.
+- Hold the trigger with a fast gun: does every shot count? Try the portals inside a building too.
+- Erase a tree, a wall, a car and a person, then "Put everything back" (brings back things of the map, not cars or
+  people). On 01.003.001 it cannot take away
+  trees and walls yet.
+- "Ricochet bullets" and "Bullet camera".
+- "Shrink" and "Grow": a car becomes a tiny or huge one, a person or animal a tiny or huge animal.
+- "Paintball" (with "Paint colour" and "Splash size"): does the paint stay on the wall when you walk around it?
+- "Prop gun" with "Prop gun fires": do the things fly where you aim?
+- "Look through portals": open two, aim at one with L2 and press D-pad up. Triangle goes back.
+Mayhem (new page in the main menu):
+- Gas Trail: switch "Gas can" on, walk, then "Light it". Does the fire run along the line?
+- SWAT Drop: "Call the team". Does the helicopter come down, do the men get out and fight for you?
+- Raise The Dead, also with "Only whom I shot" on.
+- Hacker Mode: on foot, aim with L2. D-pad left or right picks a hack, D-pad up does it.
+  New: "Drive it yourself" on a car (R2 gas, L2 brake, left stick, Square stops, Triangle lets go), "Look through it"
+  on a security camera, "Light off or on" and "Blow the bulb" on one lamp, go or stop on traffic lights, a party on
+  speakers, a short circuit on electric boxes, and Distract, Prank call and Read their phone on people.
+  Single lamps and traffic lights do not work on 01.003.001 yet. Do they work on yours?
+- Matrix Dodge: let somebody shoot at you. Does time slow down, do the bullets miss?
+- Ride Any Animal: "Ride it". Left stick steers, Cross is faster, Circle bites, Triangle gets off. Does he sit on its
+  back? If he sits too high or low, tell me the "Seat height" that looks right for that animal.
+Weed Empire (main menu): "Plant here" now puts a real potted plant down. Do you see the plant, or only the light?
+  "Plants look like" has all four: two potted plants, a field plant and a branch. "Put one here as decoration" puts
+  one down that does not grow. If the menu says the game does not have it, go close to a grow room and try again.
+Misc Menu > Missions:
+- Open "Story", pick a mission, "Skip the story to here" (press twice). Every mission before it is now marked as
+  fully played (done + seen), and its offer is switched off, so the old phone calls for them should stop. Play on a
+  moment: does the game offer the mission you picked? Do the old calls stop? Do the safe houses change now?
+- "Skip this story mission" on the Missions page does the same for one mission at a time.
+- MAKE A SAVE OF YOUR OWN FIRST. The menu cannot save the game for you.
+- SAFE HOUSES: if they still do not change after a skip, please do this once, it is what I need to fix it:
+  1. Load a save where the safe house is NOT yet unlocked. Missions > "Write the records table". Wait for "is in
+     loader.log" (a few seconds). Copy /data/bluntmenu/loader.log to your PC as records-before.txt.
+  2. Play (or skip) until the safe house IS unlocked. "Write the records table" again. Copy loader.log as
+     records-after.txt.
+  3. Send me both files. The lines start with [records].
+ESP Menu, fixed: the boxes were a little off.
+- Vehicles have a box of their real size now, and people one around their head, hands and feet. Look at one while you
+  stand still, and once while you turn the camera. Is the box still off? In both cases, or only while you turn?
+Stats Menu > Cash, fixed: the menu counts what really comes now, and adds the rest until the amount is right.
+- Note your cash, press "Add cash" with $1,000 and look again. Then send loader.log: a [money] line says what came.
+My music (Misc Menu > Radio Menu > My music), fixed after "The radio did not change to your music":
+- The menu asked the game for its hidden station only once. It keeps asking for 3 seconds now. If that does not work,
+  your songs play on the station that is on, or else on the first normal one.
+- Sit in a vehicle with the radio on and switch "My music on the radio" on. Wait 6 seconds. Do you hear your song?
+  If the message still comes, send loader.log: a line that starts with [my music] says why.
+Lua Scripts (fixed in this build):
+- New calls: blunt.spawn, blunt.start/wait/onStop, blunt.aim, player.look/giveWeapon, world.gameSpeed, ped:flee/wander,
+  car:driver/drive, thing:setAlpha. Please try blunt.spawn.vehicle('Banshee') and reload the script: the car has to go.
+- blunt.player, blunt.nearby and blunt.world were missing. They work as the manual says now.
+- The demo no longer fails with "demo:8: bad argument". Text rows no longer run the row that is selected.
+- Please try a script that uses blunt.player.position() and blunt.nearby.vehicles(30), and send loader.log.
+Vehicle Menu > Vehicle Controls > Lights:
+- "Underglow" (Off, Solid, Rainbow, Pulsing, Around, Police) with colour, speed and brightness. Is the light under
+  the car, does it follow it while you drive?
+
+PLEASE CHECK (new in v0.3.8)
+How the menu starts was changed inside, so first: does it still load and open in the game?
+New options to try (from the PC menu):
+- Fun & Chaos: "It rains fire", "Blow up nearby cars", "Launch nearby cars".
+- Vehicle Menu > Protection > "Stay clean (no dirt or blood)" and "Keep it fixed".
+If a row is greyed, tell me which. If the game crashes, copy loader.log before sending the menu again.
+
+NEW: Lua Scripts (first time on PS5 - please test)
+- Open the "Lua Scripts" page in the main menu. With no script files it shows a built-in "Lua Demo" page:
+  open it and try the button, switch, number, choice and status rows. That alone proves Lua runs in the game.
+- To add your own: put .lua files in /data/bluntmenu/lua on the PS5, then use "Reload scripts" (or reload the menu).
+  Each script's pages appear under "Lua Scripts". A script looks like:
+      local m = blunt.menu('My script', 'what it does')
+      m:button('Hello', '', function() blunt.notify('hi from Lua') end)
+- Does the demo page open and do its rows work? Does the game stay stable? If it crashes, copy loader.log and say
+  whether it was opening the page, the demo, or a file you added.
 
 PLEASE TRY (new since v0.3.4)
 A. Superman (Self Menu > Abilities). Hold R1 or press Square twice to take off, left stick flies where you look, L3 is

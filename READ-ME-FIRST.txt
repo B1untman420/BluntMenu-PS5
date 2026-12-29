@@ -37,6 +37,8 @@ Settings Menu > Close GTA VI now (if closing takes a minute and ends in error CE
 - Save, then press it twice. How many seconds until the game is gone? Does the error still come?
 - If a message says the PS5 is still closing the game, wait up to 3 minutes for the next message.
 - Send me /data/bluntmenu/loader.log either way, and the older log next to it.
+Fun & Chaos > The floor is lava (god mode and Super Heroes off)
+- Stand on a road for more than 2 seconds. Do you catch fire and lose health? Does the fire go out on top of a car?
 Vehicle Menu > License Plate Menu
 - Get in a car and choose Custom plate name. Does your name show on the front and back plates?
 - Turn on "On every vehicle I get in" and take another car. Does it get your plate too? Does it stay on?

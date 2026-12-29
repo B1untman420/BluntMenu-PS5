@@ -69,8 +69,8 @@ SAFE HOUSES (Misc Menu > Missions > Restore safe houses) - EXPERIMENTAL, new in 
 
 NEW LOOK (the whole menu) - new in v0.4.0
 - Same green theme, cleaner layout: a bright bar down the left of the selected row, a line under the title bar, the
-  parent page shown on the left (e.g. "Main > Self Menu") so you know where you are, and section headings now sit on
-  the left in small caps with a line after them.
+  parent page shown on the left (e.g. "Main > Self Menu") so you know where you are, the version and the page count in
+  rounded chips at the ends of the title bar, and section headings now on the left in small caps with a line after them.
 - Nothing moved around, only the look changed. Does it all read clearly on your TV? Are the selected row and the
   section headings easy to pick out? If any text is cut off or a colour looks wrong, send a photo and loader.log.
 

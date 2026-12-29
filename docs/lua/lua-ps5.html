@@ -85,7 +85,8 @@
 </header>
 <main class="wrap">
 <h1 id="lua-menus-ps5">Lua Menus (PS5)</h1>
-<p>Make your own BluntMenu menus in Lua: buttons, switches, finding and changing things in the world. No compiler, no restart. This is the manual for the <strong>PS5 build (BluntMenu PS5 v0.3.8)</strong>. It shares the PC menu&#x27;s Lua, so most PC scripts run as they are — but some parts are not wired up on the console yet, and those are marked <strong>(not on PS5 yet)</strong> below.</p>
+<p>Make your own BluntMenu menus in Lua: buttons, switches, finding and changing things in the world. No compiler, no restart. This is the manual for the <strong>PS5 build (BluntMenu PS5 v0.3.9)</strong>. It shares the PC menu&#x27;s Lua, so most PC scripts run as they are — but some parts are not wired up on the console yet, and those are marked <strong>(not on PS5 yet)</strong> below.</p>
+<blockquote><strong>This manual is for v0.3.9.</strong> In v0.3.8 and older, <code>blunt.player</code>, <code>blunt.nearby</code>, <code>blunt.world</code>, spawning, <code>blunt.start</code> / <code>wait</code> and <code>blunt.aim</code> do not work yet.</blockquote>
 <div class="toc"><ul><li><a href="#start-here">Start here</a></li><li><a href="#the-header">The header</a></li><li><a href="#menus-and-rows">Menus and rows</a></li><li><a href="#time-waiting-and-events">Time, waiting and events</a></li><li><a href="#messages-and-saving">Messages and saving</a></li><li><a href="#you">You</a></li><li><a href="#finding-things">Finding things</a></li><li><a href="#things-peds-vehicles-objects">Things: peds, vehicles, objects</a></li><li><a href="#the-world">The world</a></li><li><a href="#limits-and-what-a-script-cant-do">Limits, and what a script can&#x27;t do</a></li><li><a href="#not-on-ps5-yet">Not on PS5 yet</a></li><li><a href="#when-it-doesnt-work">When it doesn&#x27;t work</a></li></ul></div>
 <h2 id="start-here">Start here</h2>
 <ol><li>Make a text file <code>My Menu.lua</code> and put it in <code>/data/bluntmenu/lua</code> on the console.</li></ol>
@@ -123,44 +124,64 @@ blunt.every(1, function()
   blunt.notify(&quot;tick &quot; .. count)
 end)</code></pre>
 <p>Frames aren&#x27;t equally long, so use <code>dt</code> or <code>blunt.time()</code> for anything that moves. Prefer <code>every</code> to <code>onTick</code> when a few times a second is enough.</p>
+<p><strong>Waiting in the middle of something:</strong> put it in <code>blunt.start</code>, where <code>blunt.wait(seconds)</code> pauses only that part. <code>blunt.onStop(fn)</code> runs when the script is reloaded.</p>
+<pre><code>blunt.start(function()
+  blunt.notify('three seconds of slow motion')
+  blunt.world.gameSpeed(0.3)
+  blunt.wait(3)
+  blunt.world.gameSpeed(1)
+end)</code></pre>
 <h2 id="messages-and-saving">Messages and saving</h2>
 <ul><li><code>blunt.notify(text)</code> shows a message in the game&#x27;s help box.</li><li><code>blunt.log(...)</code> writes to BluntMenu&#x27;s log file (<code>/data/bluntmenu/loader.log</code>). <code>print</code> does the same.</li><li><code>blunt.menuOpen()</code> is true while BluntMenu is open.</li><li><code>blunt.save(name, value)</code> keeps text, a number or true / false under a name; <code>nil</code> removes it.</li><li><code>blunt.load(name, default)</code> returns it, or <code>default</code>.</li></ul>
 <blockquote><strong>On PS5, <code>save</code> / <code>load</code> last only while the game runs.</strong> They are not written to disk yet, and are cleared when the script is reloaded. Don&#x27;t rely on them to remember anything between sessions.</blockquote>
 <h2 id="you">You</h2>
 <p>Positions are three numbers, <code>x, y, z</code>, in metres. Headings are degrees. Speeds are metres a second (times 3.6 for km/h).</p>
 <table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>blunt.player.ped()</code></td><td>you, as a <a href="#things-peds-vehicles-objects">thing</a></td></tr><tr><td><code>blunt.player.position()</code></td><td><code>x, y, z</code></td></tr><tr><td><code>blunt.player.teleport(x, y, z)</code></td><td>goes there. Without <code>z</code>: onto the ground</td></tr><tr><td><code>blunt.player.heading()</code></td><td>where you face</td></tr><tr><td><code>blunt.player.offset(right, forward, up)</code></td><td>the place that far from you, <code>x, y, z</code></td></tr><tr><td><code>blunt.player.health()</code></td><td>your health and the most it can be</td></tr><tr><td><code>blunt.player.heal(amount)</code></td><td>heals you; without a number, fully</td></tr><tr><td><code>blunt.player.wanted()</code>, <code>blunt.player.setWanted(stars)</code></td><td>0 to 5</td></tr><tr><td><code>blunt.player.vehicle()</code></td><td>what you&#x27;re in, or nil</td></tr><tr><td><code>blunt.player.enter(vehicle, seat)</code></td><td>puts you in; seat 0 is the driver&#x27;s</td></tr></tbody></table>
-<p>Not on PS5 yet: <code>player.setHeading</code>, <code>player.look</code>, <code>player.giveWeapon</code>, <code>player.runSpeed</code>.</p>
+<p><code>player.look()</code> gives the direction the camera looks in: <code>x, y, z</code>. <code>player.giveWeapon(name)</code> gives the first weapon whose English name has that text in it; it returns <code>true</code> and the full name, or <code>false</code>.</p>
+<p>Not on PS5 yet: <code>player.setHeading</code>, <code>player.runSpeed</code>.</p>
 <h2 id="finding-things">Finding things</h2>
 <ul><li><code>blunt.nearby.peds(radius, most)</code> and <code>blunt.nearby.vehicles(radius, most)</code> return lists (radius up to 150 m, 48 things at most), without you.</li></ul>
 <pre><code class="lang-lua">for _, car in ipairs(blunt.nearby.vehicles(30)) do car:repair() end</code></pre>
-<p>Not on PS5 yet: <code>blunt.spawn.*</code> (spawning) and <code>blunt.aim</code>.</p>
+<p><code>blunt.aim(range)</code> gives what the middle of the screen points at: <code>x, y, z, thing</code>. It gives nothing when that is the sky, and <code>thing</code> is nil for the ground or a wall. The range is 200 metres unless you say otherwise.</p>
+<p><strong>Spawning.</strong> Use the short form to put it right in front of you, or give a place and a heading in degrees:</p>
+<pre><code>blunt.spawn.vehicle('Banshee', function(car)
+  if car then blunt.notify('here it is') end
+end)
+blunt.spawn.ped(model, x, y, z, heading, function(ped) end)
+blunt.spawn.object(model, x, y, z, heading, function(thing) end)
+blunt.spawn.clear()   -- removes what this script spawned</code></pre>
+<p>The game takes a moment to make something, so the thing comes to your function, and it is <code>nil</code> when the game refused. Vehicles work by the name in the menu or by model name; peds and objects by model name. At most 24 can wait and 96 can exist, for all scripts together. What a script spawned goes away when it is reloaded.</p>
 <h2 id="things-peds-vehicles-objects">Things: peds, vehicles, objects</h2>
 <p>A thing you keep can disappear: the game cleans up. Every call on a thing that&#x27;s gone is harmless and returns <code>false</code> or nothing.</p>
 <p><strong>Anything</strong></p>
 <table><thead><tr><th>Call</th><th></th></tr></thead><tbody><tr><td><code>thing:exists()</code>, <code>thing:kind()</code></td><td>is it still there; <code>&quot;ped&quot;</code>, <code>&quot;vehicle&quot;</code> or <code>&quot;object&quot;</code></td></tr><tr><td><code>thing:position()</code>, <code>thing:setPosition(x, y, z)</code></td><td></td></tr><tr><td><code>thing:heading()</code></td><td></td></tr><tr><td><code>thing:velocity()</code>, <code>thing:setVelocity(x, y, z)</code></td><td>150 m/s at most; somebody on their feet is thrown that way</td></tr><tr><td><code>thing:speed()</code></td><td></td></tr><tr><td><code>thing:freeze(on)</code></td><td>holds it where it is</td></tr><tr><td><code>thing:health()</code>, <code>thing:setHealth(number)</code>, <code>thing:dead()</code></td><td></td></tr><tr><td><code>thing:delete()</code></td><td>ordinary people and cars of the street. Never you, the car you&#x27;re in, or what BluntMenu or a mission made</td></tr></tbody></table>
-<p>Not on PS5 yet: <code>thing:setHeading</code>, <code>thing:setAlpha</code>. None of the calls that change a thing work on you: use <code>blunt.player</code>.</p>
+<p><code>thing:setAlpha(0 to 255)</code> makes it see-through; 255 is normal again.</p>
+<p>Not on PS5 yet: <code>thing:setHeading</code>. None of the calls that change a thing work on you: use <code>blunt.player</code>.</p>
 <p><strong>Peds</strong> (not you)</p>
 <table><thead><tr><th>Call</th><th></th></tr></thead><tbody><tr><td><code>ped:follow(thing, distance)</code></td><td></td></tr><tr><td><code>ped:goTo(x, y, z, speed)</code></td><td>speed 1 walks, 3 runs</td></tr><tr><td><code>ped:attack(ped)</code></td><td>without a ped: you</td></tr><tr><td><code>ped:stop()</code></td><td></td></tr><tr><td><code>ped:enter(vehicle, seat)</code></td><td>at once; seat 0 is the driver&#x27;s (without a number: beside the driver)</td></tr><tr><td><code>ped:vehicle()</code></td><td>what they&#x27;re in, or nil (works on you too)</td></tr></tbody></table>
-<p>Not on PS5 yet: <code>ped:flee</code>, <code>ped:wander</code>, <code>ped:handsUp</code>.</p>
+<p><code>ped:flee(from)</code> runs away from that person, or from you without one. <code>ped:wander()</code> walks around.</p>
+<p>Not on PS5 yet: <code>ped:handsUp</code>.</p>
 <p><strong>Vehicles</strong></p>
 <table><thead><tr><th>Call</th><th></th></tr></thead><tbody><tr><td><code>car:repair()</code></td><td></td></tr><tr><td><code>car:setSpeed(speed)</code></td><td>below 0 is backwards</td></tr><tr><td><code>car:engine(on)</code></td><td></td></tr></tbody></table>
-<p>Not on PS5 yet: <code>car:paint</code>, <code>car:driver</code>, <code>car:drive</code>.</p>
+<p><code>car:driver()</code> gives who drives it, or nil. <code>car:drive(x, y, z, speed)</code> makes that driver go there, in metres per second (15 unless you say otherwise); it returns <code>false</code> without a driver.</p>
+<p>Not on PS5 yet: <code>car:paint</code>.</p>
 <h2 id="the-world">The world</h2>
 <table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>blunt.world.time()</code>, <code>blunt.world.setTime(hour, minute)</code></td><td>the game&#x27;s clock</td></tr><tr><td><code>blunt.world.setWeather(name)</code></td><td>a name like <code>&quot;sunny&quot;</code>, <code>&quot;rain&quot;</code>, <code>&quot;thunderstorm&quot;</code>; returns false if there&#x27;s none like it</td></tr><tr><td><code>blunt.world.explosion(x, y, z, power)</code></td><td>power 0 to 3</td></tr><tr><td><code>blunt.world.ground(x, y, z)</code></td><td>the height of the ground below that place</td></tr><tr><td><code>blunt.world.distance(x1, y1, z1, x2, y2, z2)</code></td><td>metres</td></tr></tbody></table>
-<p>Not on PS5 yet: <code>world.setGravity</code>, <code>world.gameSpeed</code>, <code>world.fire</code>.</p>
+<p><code>world.gameSpeed(0.1 to 1)</code> slows the game down until the script is reloaded; 1 is normal. Without a number it gives the speed the script asked for.</p>
+<p>Not on PS5 yet: <code>world.setGravity</code>, <code>world.fire</code>.</p>
 <h2 id="limits-and-what-a-script-cant-do">Limits, and what a script can&#x27;t do</h2>
 <p>A script gets the <code>blunt</code> table and the harmless part of Lua 5.4: <code>string</code>, <code>table</code>, <code>math</code>, <code>utf8</code>, <code>coroutine</code>, and basics like <code>pairs</code>, <code>pcall</code> and <code>load</code>. There are <strong>no files, no internet, no programs, no <code>require</code>, and no direct game natives</strong>: <code>io</code>, <code>os</code>, <code>debug</code> and <code>package</code> don&#x27;t exist.</p>
 <p>A script from a stranger still plays with your game: it can blow up and teleport you. If you don&#x27;t like what one does, don&#x27;t run it.</p>
-<table><thead><tr><th>What</th><th>Most</th></tr></thead><tbody><tr><td>Steps for one call</td><td>about 3,000,000 (an endless loop is stopped)</td></tr><tr><td>Memory</td><td>12 MB a script</td></tr><tr><td>Menus, rows in a menu</td><td>24, 128</td></tr><tr><td>Timers; onTick handlers</td><td>24; 8</td></tr><tr><td>File size; scripts</td><td>16 KB; 12</td></tr></tbody></table>
+<table><thead><tr><th>What</th><th>Most</th></tr></thead><tbody><tr><td>Steps for one call</td><td>about 3,000,000 (an endless loop is stopped)</td></tr><tr><td>Memory</td><td>3 MB a script</td></tr><tr><td>Menus, rows in a menu</td><td>24, 128</td></tr><tr><td>Timers; onTick handlers</td><td>24; 8</td></tr><tr><td>File size; scripts</td><td>16 KB; 12</td></tr></tbody></table>
 <p>Also not available: <code>collectgarbage</code>, <code>string.dump</code>, <code>__gc</code>, and compiled Lua files.</p>
 <h2 id="not-on-ps5-yet">Not on PS5 yet</h2>
 <p>These parts of the PC manual have no effect on the console build yet; a script that calls one gets a clear error that says so:</p>
-<ul><li><strong>Spawning</strong> — <code>blunt.spawn.vehicle / ped / object / clear</code></li><li><strong>Drawing</strong> — the whole <code>blunt.draw.*</code> set and <code>blunt.onDraw</code></li><li><strong>Keys</strong> — <code>blunt.key</code>, <code>blunt.keyPressed</code> (there is no keyboard)</li><li><strong>Aim</strong> — <code>blunt.aim</code></li><li><strong>Coroutine waits</strong> — <code>blunt.start</code>, <code>blunt.wait</code>, <code>blunt.onStop</code></li><li><strong>Menu options</strong> — <code>blunt.option.set / press</code></li><li><strong>Player</strong> — <code>setHeading</code>, <code>look</code>, <code>giveWeapon</code>, <code>runSpeed</code></li><li><strong>Things</strong> — <code>setHeading</code>, <code>setAlpha</code>, <code>flee</code>, <code>wander</code>, <code>handsUp</code>, <code>paint</code>, <code>driver</code>, <code>drive</code></li><li><strong>World</strong> — <code>setGravity</code>, <code>gameSpeed</code>, <code>fire</code></li><li><strong>Saving to disk</strong> — <code>blunt.save</code> / <code>load</code> work only while the game runs</li></ul>
+<ul><li><strong>Drawing</strong> — the whole <code>blunt.draw.*</code> set and <code>blunt.onDraw</code></li><li><strong>Keys</strong> — <code>blunt.key</code>, <code>blunt.keyPressed</code> (there is no keyboard)</li><li><strong>Menu options</strong> — <code>blunt.option.set / press</code></li><li><strong>Player</strong> — <code>setHeading</code>, <code>runSpeed</code></li><li><strong>Things</strong> — <code>setHeading</code>, <code>handsUp</code>, <code>paint</code></li><li><strong>World</strong> — <code>setGravity</code>, <code>fire</code></li><li><strong>Saving to disk</strong> — <code>blunt.save</code> / <code>load</code> work only while the game runs</li></ul>
 <p>Everything else from the PC manual works the same.</p>
 <h2 id="when-it-doesnt-work">When it doesn&#x27;t work</h2>
 <p>An error stops only that script. <strong>Lua Scripts</strong> shows it; the reason is also in BluntMenu&#x27;s log. Fix the file and press <strong>Reload scripts</strong>.</p>
 <table><thead><tr><th>It says</th><th>It means</th></tr></thead><tbody><tr><td><code>attempt to index a nil value</code></td><td>the thing isn&#x27;t there. <code>blunt.player.vehicle()</code> is nil on foot: check with <code>if car then</code></td></tr><tr><td><code>... is not available on PS5 yet</code></td><td>see <a href="#not-on-ps5-yet">Not on PS5 yet</a>; use another way or leave it out</td></tr><tr><td><code>it took too long (an endless loop?)</code></td><td>a loop never ends — a call may run only so many steps</td></tr><tr><td><code>calling &#x27;button&#x27; on bad self</code></td><td><code>menu.button(...)</code> with a dot: it&#x27;s a colon, <code>menu:button(...)</code></td></tr></tbody></table>
-<footer>BluntMenu Lua manual &middot; PS5 build v0.3.8</footer>
+<footer>BluntMenu Lua manual &middot; PS5 build v0.3.9</footer>
 </main>
 </body>
 </html>

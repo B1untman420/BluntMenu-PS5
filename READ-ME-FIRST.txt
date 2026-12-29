@@ -112,6 +112,13 @@ TAKING CLOTHES OFF (Self Menu > Player Model Menu > Wardrobe Menu > Take off)
 LUA MENUS FOR HEXMP
 - Lua scripts can see the players, use the chat and talk to the server: docs/lua on GitHub, "HexMP: players and network".
 - Needs HexMP for PS5 0.1.4 or newer. The log says "hexmp: found" when the two know each other.
+- No players? Show hexmp.status() in your script: it says why.
+
+LUA: YOUR OWN MENUS AND FEATURES
+- Scripts can draw their own menu and use button combinations (L1+SQUARE). A whole example is in the Lua manual.
+- Scripts can change your own character: freeze, invincible, see-through, position, speed.
+- Scripts can read and write memory once you turn on Lua Scripts > Scripts may use memory. Off at first.
+  A wrong value can crash the game or harm a save. Only for scripts you trust.
 
 CLOSING THE GAME TAKES A MINUTE AND ENDS IN AN ERROR (01.002.001 and 01.002.002)
 - SAVE YOUR GAME, then Settings Menu > "Close GTA VI now", and press it twice. If the game still hangs after 10

@@ -86,8 +86,8 @@
 <main class="wrap">
 <h1 id="lua-menus-ps5">Lua Menus (PS5)</h1>
 <p>Make your own BluntMenu menus in Lua: buttons, switches, finding and changing things in the world. No compiler, no restart. This is the manual for the <strong>PS5 build (BluntMenu PS5 v0.4.0)</strong>. It shares the PC menu&#x27;s Lua, so most PC scripts run as they are — but some parts are not wired up on the console yet, and those are marked <strong>(not on PS5 yet)</strong> below.</p>
-<blockquote><strong>This manual is for v0.4.0.</strong> <code>blunt.hexmp</code> is new in it. In v0.3.8 and older, <code>blunt.player</code>, <code>blunt.nearby</code>, <code>blunt.world</code>, spawning, <code>blunt.start</code> / <code>wait</code> and <code>blunt.aim</code> do not work yet.</blockquote>
-<div class="toc"><ul><li><a href="#start-here">Start here</a></li><li><a href="#the-header">The header</a></li><li><a href="#menus-and-rows">Menus and rows</a></li><li><a href="#time-waiting-and-events">Time, waiting and events</a></li><li><a href="#messages-and-saving">Messages and saving</a></li><li><a href="#you">You</a></li><li><a href="#finding-things">Finding things</a></li><li><a href="#things-peds-vehicles-objects">Things: peds, vehicles, objects</a></li><li><a href="#the-world">The world</a></li><li><a href="#hexmp-players-and-network">HexMP: players and network</a></li><li><a href="#limits-and-what-a-script-cant-do">Limits, and what a script can&#x27;t do</a></li><li><a href="#not-on-ps5-yet">Not on PS5 yet</a></li><li><a href="#when-it-doesnt-work">When it doesn&#x27;t work</a></li></ul></div>
+<blockquote><strong>This manual is for v0.4.0.</strong> <code>blunt.hexmp</code>, drawing, buttons and memory are new in it: with v0.3.9 or older they are not there. In v0.3.8 and older, <code>blunt.player</code>, <code>blunt.nearby</code>, <code>blunt.world</code>, spawning, <code>blunt.start</code> / <code>wait</code> and <code>blunt.aim</code> do not work yet.</blockquote>
+<div class="toc"><ul><li><a href="#start-here">Start here</a></li><li><a href="#the-header">The header</a></li><li><a href="#menus-and-rows">Menus and rows</a></li><li><a href="#time-waiting-and-events">Time, waiting and events</a></li><li><a href="#messages-and-saving">Messages and saving</a></li><li><a href="#you">You</a></li><li><a href="#finding-things">Finding things</a></li><li><a href="#things-peds-vehicles-objects">Things: peds, vehicles, objects</a></li><li><a href="#the-world">The world</a></li><li><a href="#hexmp-players-and-network">HexMP: players and network</a></li><li><a href="#drawing-your-own-menu">Drawing your own menu</a></li><li><a href="#buttons-and-keybinds">Buttons and keybinds</a></li><li><a href="#memory">Memory</a></li><li><a href="#limits-and-what-a-script-cant-do">Limits, and what a script can&#x27;t do</a></li><li><a href="#not-on-ps5-yet">Not on PS5 yet</a></li><li><a href="#when-it-doesnt-work">When it doesn&#x27;t work</a></li></ul></div>
 <h2 id="start-here">Start here</h2>
 <ol><li>Make a text file <code>My Menu.lua</code> and put it in <code>/data/bluntmenu/lua</code> on the console.</li></ol>
 <pre><code class="lang-lua">-- name: My Menu
@@ -156,7 +156,8 @@ blunt.spawn.clear()   -- removes what this script spawned</code></pre>
 <p><strong>Anything</strong></p>
 <table><thead><tr><th>Call</th><th></th></tr></thead><tbody><tr><td><code>thing:exists()</code>, <code>thing:kind()</code></td><td>is it still there; <code>&quot;ped&quot;</code>, <code>&quot;vehicle&quot;</code> or <code>&quot;object&quot;</code></td></tr><tr><td><code>thing:position()</code>, <code>thing:setPosition(x, y, z)</code></td><td></td></tr><tr><td><code>thing:heading()</code></td><td></td></tr><tr><td><code>thing:velocity()</code>, <code>thing:setVelocity(x, y, z)</code></td><td>150 m/s at most; somebody on their feet is thrown that way</td></tr><tr><td><code>thing:speed()</code></td><td></td></tr><tr><td><code>thing:freeze(on)</code></td><td>holds it where it is</td></tr><tr><td><code>thing:health()</code>, <code>thing:setHealth(number)</code>, <code>thing:dead()</code></td><td></td></tr><tr><td><code>thing:delete()</code></td><td>ordinary people and cars of the street. Never you, the car you&#x27;re in, or what BluntMenu or a mission made</td></tr></tbody></table>
 <p><code>thing:setAlpha(0 to 255)</code> makes it see-through; 255 is normal again.</p>
-<p>Not on PS5 yet: <code>thing:setHeading</code>. None of the calls that change a thing work on you: use <code>blunt.player</code>.</p>
+<p>Not on PS5 yet: <code>thing:setHeading</code>. <code>thing:setInvincible(on)</code> and <code>thing:setVisible(on)</code> do what they say; the game can forget the first one, so call it again now and then.</p>
+<p>These calls also work on <strong>you</strong> (<code>blunt.player.ped()</code>): <code>setPosition</code>, <code>setVelocity</code>, <code>freeze</code>, <code>setHealth</code>, <code>setAlpha</code>, <code>setInvincible</code> and <code>setVisible</code>. When the script is reloaded, you can move, be seen and be hurt again.</p>
 <p><strong>Peds</strong> (not you)</p>
 <table><thead><tr><th>Call</th><th></th></tr></thead><tbody><tr><td><code>ped:follow(thing, distance)</code></td><td></td></tr><tr><td><code>ped:goTo(x, y, z, speed)</code></td><td>speed 1 walks, 3 runs</td></tr><tr><td><code>ped:attack(ped)</code></td><td>without a ped: you</td></tr><tr><td><code>ped:stop()</code></td><td></td></tr><tr><td><code>ped:enter(vehicle, seat)</code></td><td>at once; seat 0 is the driver&#x27;s (without a number: beside the driver)</td></tr><tr><td><code>ped:vehicle()</code></td><td>what they&#x27;re in, or nil (works on you too)</td></tr></tbody></table>
 <p><code>ped:flee(from)</code> runs away from that person, or from you without one. <code>ped:wander()</code> walks around.</p>
@@ -172,7 +173,7 @@ blunt.spawn.clear()   -- removes what this script spawned</code></pre>
 <h2 id="hexmp-players-and-network">HexMP: players and network</h2>
 <p>When <strong>HexMP</strong> (multiplayer) runs in the same game, a script can see the players on the server, use the chat, and talk to the server&#x27;s own scripts. It needs a HexMP version that knows how to talk to menus. Without HexMP nothing breaks: lists are empty, and the rest gives <code>false</code> or nil.</p>
 <p>Everything is in <code>blunt.hexmp</code>; plain <code>hexmp</code> is the same table.</p>
-<table><thead><tr><th>Call</th><th></th></tr></thead><tbody><tr><td><code>blunt.hexmp.available()</code></td><td>HexMP is in the game</td></tr><tr><td><code>blunt.hexmp.connected()</code></td><td>you are on a server</td></tr><tr><td><code>blunt.hexmp.server()</code></td><td>the name of the server</td></tr><tr><td><code>blunt.hexmp.count()</code></td><td>how many play there, with you</td></tr><tr><td><code>blunt.hexmp.players()</code></td><td>a list of players, 48 at most</td></tr><tr><td><code>blunt.hexmp.player(id)</code></td><td>one of them, or nil</td></tr><tr><td><code>blunt.hexmp.me()</code></td><td>you</td></tr><tr><td><code>blunt.hexmp.say(text)</code></td><td>writes in the chat, 123 letters at most; server commands such as <code>/help</code> work too</td></tr><tr><td><code>blunt.hexmp.onChat(function(from, text) end)</code></td><td>runs for each new line in the chat</td></tr><tr><td><code>blunt.hexmp.emit(name, ...)</code></td><td>sends an event to the server</td></tr><tr><td><code>blunt.hexmp.on(name, function(...) end)</code></td><td>runs when the server sends that event</td></tr></tbody></table>
+<table><thead><tr><th>Call</th><th></th></tr></thead><tbody><tr><td><code>blunt.hexmp.available()</code></td><td>HexMP is in the game</td></tr><tr><td><code>blunt.hexmp.connected()</code></td><td>you are on a server</td></tr><tr><td><code>blunt.hexmp.server()</code></td><td>the name of the server</td></tr><tr><td><code>blunt.hexmp.count()</code></td><td>how many play there, with you</td></tr><tr><td><code>blunt.hexmp.players()</code></td><td>a list of players, 48 at most</td></tr><tr><td><code>blunt.hexmp.player(id)</code></td><td>one of them, or nil</td></tr><tr><td><code>blunt.hexmp.me()</code>, <code>blunt.hexmp.myId()</code></td><td>you, and only your id</td></tr><tr><td><code>blunt.hexmp.ids()</code></td><td>a list with only the ids of the players</td></tr><tr><td><code>blunt.hexmp.status()</code></td><td>in words: why there are no players, or <code>on a server</code></td></tr><tr><td><code>blunt.hexmp.onReady(fn)</code></td><td>runs each time you are on a server and the players are known; also when you already are</td></tr><tr><td><code>blunt.hexmp.onJoin(function(player) end)</code>, <code>blunt.hexmp.onLeave(function(id, name) end)</code></td><td>runs when somebody comes or goes</td></tr><tr><td><code>blunt.hexmp.say(text)</code></td><td>writes in the chat, 123 letters at most; server commands such as <code>/help</code> work too</td></tr><tr><td><code>blunt.hexmp.onChat(function(from, text) end)</code></td><td>runs for each new line in the chat</td></tr><tr><td><code>blunt.hexmp.emit(name, ...)</code></td><td>sends an event to the server</td></tr><tr><td><code>blunt.hexmp.on(name, function(...) end)</code></td><td>runs when the server sends that event</td></tr></tbody></table>
 <p><strong>A player</strong> is a table with what was known at that moment. Ask again for something newer.</p>
 <table><thead><tr><th>Field</th><th></th></tr></thead><tbody><tr><td><code>id</code>, <code>name</code></td><td>the number on the server, and the name</td></tr><tr><td><code>kills</code>, <code>deaths</code>, <code>ping</code></td><td>from the leaderboard; ping in milliseconds</td></tr><tr><td><code>me</code></td><td>true for you</td></tr><tr><td><code>near</code></td><td>true within about 400 metres. Only then are the fields below there</td></tr><tr><td><code>x</code>, <code>y</code>, <code>z</code>, <code>distance</code></td><td>where they are, and how far from you in metres</td></tr><tr><td><code>dead</code>, <code>driving</code>, <code>aiming</code></td><td>true or false</td></tr><tr><td><code>ped</code></td><td>their body in your game, or nil. You can look at it (<code>ped:position()</code>, <code>ped:speed()</code>), but not change it</td></tr></tbody></table>
 <p><strong>A player list with a chat row.</strong> Save it as <code>/data/bluntmenu/lua/players.lua</code>:</p>
@@ -198,6 +199,16 @@ end
 hexmp.onChat(function(from, text)
   if from ~= &#x27;&#x27; then blunt.notify(from .. &#x27;: &#x27; .. text) end
 end)</code></pre>
+<p><strong>If you get no players:</strong> show <code>hexmp.status()</code>. It says whether HexMP is missing, stopped answering, or is not on a server. <code>loader.log</code> says <code>hexmp: found</code> once the two know each other. A script often starts before you are on a server, so ask for the players in <code>hexmp.onReady</code> or later, not only in the first lines.</p>
+<pre><code class="lang-lua">hexmp.onReady(function()
+  for _, id in ipairs(hexmp.ids()) do
+    print(id, hexmp.player(id).name)
+  end
+end)
+hexmp.onJoin(function(p) blunt.notify(p.name .. &#x27; came&#x27;) end)
+hexmp.onLeave(function(id, name) blunt.notify(name .. &#x27; left&#x27;) end)</code></pre>
+<p><strong>Names from FiveM and HexMP scripts</strong> work too: <code>PlayerId</code>, <code>GetMyPlayerId</code>, <code>GetPlayerServerId</code>, <code>GetPlayerFromServerId</code>, <code>GetActivePlayers</code>, <code>GetPlayers</code>, <code>GetPlayerName</code>, <code>GetPlayerPing</code>, <code>GetPlayerPed</code>, <code>PlayerPedId</code>, <code>GetPlayerCoords</code>, <code>DoesEntityExist</code>, <code>GetEntityCoords</code>, <code>SetEntityCoords</code>, <code>GetEntityHealth</code>, <code>SetEntityHealth</code>, <code>SetEntityVelocity</code>, <code>FreezeEntityPosition</code>, <code>SetEntityInvincible</code>, <code>SetEntityVisible</code>, <code>TriggerServerEvent</code>, <code>RegisterNetEvent</code>, <code>AddEventHandler</code>, <code>CreateThread</code> and <code>Wait</code> (milliseconds). Coordinates come as a table with <code>x</code>, <code>y</code> and <code>z</code>. The player&#x27;s id is the same number everywhere.</p>
+<p><strong>Changing another player</strong> does not work from your game: each player&#x27;s own game decides about them. Send an event to the server, and let the server&#x27;s script do it or pass it on.</p>
 <p><strong>Events</strong> are for a server that has its own script. They are the server&#x27;s <code>RegisterNetEvent</code> and <code>TriggerClientEvent</code>:</p>
 <pre><code class="lang-lua">-- in your menu, on the PS5
 local m = blunt.menu(&#x27;Server shop&#x27;)
@@ -210,6 +221,74 @@ RegisterNetEvent(&#x27;shop:ask&#x27;, function(item)
 end)</code></pre>
 <p>You can send nil, true, false, numbers, text and tables, 1 KB for one event. Names that start with <code>sixm:</code> belong to HexMP. <code>say</code> and <code>emit</code> give <code>true</code> when it was sent. They give <code>false</code> when you are not on a server or send too fast: 2 chat lines in 2 seconds, 10 events in a second.</p>
 <p><strong>For server owners:</strong> anybody can send any event from a script like this. Check in the server&#x27;s script what a player asks for, and never let the player name a price or an amount.</p>
+<h2 id="drawing-your-own-menu">Drawing your own menu</h2>
+<p>Draw inside <code>blunt.onDraw(fn)</code>, which runs every frame: what you draw is there for one frame. Places on the screen go from 0 to 1, from the top left corner. Colours are text: <code>"#RRGGBB"</code>, or <code>"#RRGGBBAA"</code> for a see-through one.</p>
+<table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>blunt.draw.text(text, x, y, size, colour, align)</code></td><td>one line of text. The size is a part of the screen&#x27;s height, 0.018 is normal. Align is <code>"left"</code>, <code>"center"</code> or <code>"right"</code></td></tr><tr><td><code>blunt.draw.rect(x, y, width, height, colour, radius)</code></td><td>a filled box. The radius (0.01 is a small one) makes round corners</td></tr><tr><td><code>blunt.draw.line3d(x1, y1, z1, x2, y2, z2, colour, width)</code></td><td>a line between two places in the world</td></tr><tr><td><code>blunt.draw.ring(x, y, z, radius, colour)</code></td><td>a circle in the world, in metres</td></tr><tr><td><code>blunt.draw.label(x, y, z, text, colour)</code></td><td>text at a place in the world</td></tr><tr><td><code>blunt.draw.point(x, y, z)</code></td><td>where that place is on the screen, <code>x, y</code>, or nothing when you can&#x27;t see it</td></tr></tbody></table>
+<p>Text is always in front of boxes, and a later box is in front of an earlier one. In one frame there is room for 48 lines of text and 128 boxes, for the whole menu together. They are gone while the game hides its own HUD.</p>
+<h2 id="buttons-and-keybinds">Buttons and keybinds</h2>
+<p>Names: <code>L1 R1 L2 R2 L3 R3 UP DOWN LEFT RIGHT CROSS CIRCLE SQUARE TRIANGLE OPTIONS TOUCHPAD</code>. Put a <code>+</code> between them for a combination: <code>"L1+SQUARE"</code>.</p>
+<table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>blunt.bind(buttons, fn)</code></td><td>runs <code>fn</code> each time they are pressed. Returns an id. The game does not see a combination of two or more</td></tr><tr><td><code>blunt.unbind(id)</code></td><td>takes it off again</td></tr><tr><td><code>blunt.key(buttons)</code></td><td>true while they are held</td></tr><tr><td><code>blunt.keyPressed(buttons)</code></td><td>true in the one frame in which they went down</td></tr><tr><td><code>blunt.heldKeys()</code></td><td>what is held now, such as <code>"L1+SQUARE"</code>, or nil. For a menu where the player picks the buttons</td></tr><tr><td><code>blunt.hideKeys(buttons)</code></td><td>the game does not see them in this frame. Without buttons: none of them. Call it every frame while your menu is open</td></tr><tr><td><code>blunt.stick(side)</code></td><td><code>x, y</code> of the <code>"left"</code> or <code>"right"</code> stick, from -1 to 1</td></tr></tbody></table>
+<p>While BluntMenu itself is open, a script does not get the buttons that BluntMenu uses.</p>
+<p><strong>A whole menu of your own.</strong> Save it as <code>/data/bluntmenu/lua/own-menu.lua</code>, press Reload scripts, close BluntMenu, and press L1 + SQUARE:</p>
+<pre><code class="lang-lua">-- name: My own menu
+-- A menu that this script draws itself. L1 + SQUARE opens and closes it, UP and DOWN choose,
+-- CROSS presses, CIRCLE closes. The game does not see those buttons while it is open.
+
+local open, row = false, 1
+local green, white, grey = &#x27;#7ED321&#x27;, &#x27;#FFFFFF&#x27;, &#x27;#9FC98A&#x27;
+
+local rows = {
+  {name = &#x27;Heal me&#x27;, press = function() blunt.player.heal() end},
+  {name = &#x27;Can not be hurt&#x27;, on = false, change = function(on) blunt.player.ped():setInvincible(on) end},
+  {name = &#x27;Freeze me&#x27;, on = false, change = function(on) blunt.player.ped():freeze(on) end},
+  {name = &#x27;Say hello on HexMP&#x27;, press = function()
+    if not hexmp.say(&#x27;Hello!&#x27;) then blunt.notify(&#x27;Not sent: &#x27; .. hexmp.status()) end
+  end},
+}
+
+blunt.bind(&#x27;L1+SQUARE&#x27;, function() open = not open end)
+
+local function choose(one)
+  if one.press then one.press() return end
+  one.on = not one.on
+  one.change(one.on)
+end
+
+local function drawRow(i, one, x, y, width)
+  if i == row then blunt.draw.rect(x, y, width, 0.035, &#x27;#7ED32140&#x27;, 0.005) end
+  blunt.draw.text(one.name, x + 0.01, y + 0.006, 0.02, i == row and green or white)
+  if one.on ~= nil then
+    blunt.draw.text(one.on and &#x27;ON&#x27; or &#x27;OFF&#x27;, x + width - 0.01, y + 0.006, 0.02, one.on and green or grey, &#x27;right&#x27;)
+  end
+end
+
+blunt.onDraw(function()
+  if not open or blunt.menuOpen() then return end
+  blunt.hideKeys(&#x27;UP+DOWN+CROSS+CIRCLE&#x27;)
+  if blunt.keyPressed(&#x27;UP&#x27;) then row = row &gt; 1 and row - 1 or #rows end
+  if blunt.keyPressed(&#x27;DOWN&#x27;) then row = row &lt; #rows and row + 1 or 1 end
+  if blunt.keyPressed(&#x27;CIRCLE&#x27;) then open = false end
+  if blunt.keyPressed(&#x27;CROSS&#x27;) then choose(rows[row]) end
+
+  local ids = hexmp.ids()
+  local x, y, width = 0.05, 0.25, 0.22
+  blunt.draw.rect(x, y, width, 0.09 + 0.04 * #rows, &#x27;#050D06D8&#x27;, 0.012)
+  blunt.draw.text(&#x27;MY OWN MENU&#x27;, x + width / 2, y + 0.01, 0.026, green, &#x27;center&#x27;)
+  for i, one in ipairs(rows) do drawRow(i, one, x + 0.005, y + 0.05 + 0.04 * (i - 1), width - 0.01) end
+  blunt.draw.text(#ids &gt; 0 and #ids .. &#x27; players here&#x27; or hexmp.status(), x + 0.01, y + 0.06 + 0.04 * #rows, 0.014, grey)
+end)</code></pre>
+<h2 id="memory">Memory: features of your own</h2>
+<p>A script can read and change the game&#x27;s memory, for things that BluntMenu does not have. It is <strong>off</strong> until you turn on <strong>Lua Scripts &gt; Scripts may use memory</strong>. Everything is in <code>blunt.memory</code>; plain <code>memory</code> is the same table.</p>
+<table><thead><tr><th>Call</th><th>What it does</th></tr></thead><tbody><tr><td><code>blunt.memory.enabled()</code></td><td>whether it is on</td></tr><tr><td><code>blunt.memory.base()</code></td><td>where the game starts in memory. It is another place each time the game starts. A disassembler that shows the start at 0x400000: add <code>address - 0x400000</code></td></tr><tr><td><code>blunt.memory.read(address, type)</code></td><td>the value there, or nil when there is nothing to read</td></tr><tr><td><code>blunt.memory.write(address, type, value)</code></td><td>true when it was written</td></tr><tr><td><code>blunt.memory.follow(address, offset, ...)</code></td><td>reads the pointer at the address and adds the first offset, reads the pointer there and adds the next, and so on. Returns the last address, or nil</td></tr><tr><td><code>blunt.memory.of(thing)</code></td><td>the address of a ped, vehicle or object. Ask again every frame: it can move</td></tr><tr><td><code>blunt.memory.text(address, most)</code></td><td>text up to its end, or that many letters</td></tr><tr><td><code>blunt.memory.bytes(address, size)</code>, <code>blunt.memory.writeBytes(address, bytes)</code></td><td>4096 bytes at most, as a Lua string</td></tr><tr><td><code>blunt.memory.readable(address, size)</code>, <code>blunt.memory.writable(address, size)</code></td><td>whether all of it may be read or written</td></tr></tbody></table>
+<p>Types: <code>"i8" "u8" "i16" "u16" "i32" "u32" "i64" "u64" "f32" "f64" "bool" "ptr"</code>.</p>
+<pre><code class="lang-lua">local field = 0x0 -- put the place of your value here, from your own research
+
+blunt.every(0.5, function()
+  if not memory.enabled() or field == 0 then return end
+  local me = memory.of(blunt.player.ped())
+  if me then print(&#x27;value&#x27;, memory.read(me + field, &#x27;f32&#x27;)) end
+end)</code></pre>
+<p>An address where nothing is gives nil or false, and does not crash the game. A <strong>wrong value in a right place can still crash it or harm your save</strong>, so make a save first. The game&#x27;s code can&#x27;t be read or changed, and scripts can&#x27;t call the game&#x27;s functions. Addresses change with every game version.</p>
 <h2 id="limits-and-what-a-script-cant-do">Limits, and what a script can&#x27;t do</h2>
 <p>A script gets the <code>blunt</code> table and the harmless part of Lua 5.4: <code>string</code>, <code>table</code>, <code>math</code>, <code>utf8</code>, <code>coroutine</code>, and basics like <code>pairs</code>, <code>pcall</code> and <code>load</code>. There are <strong>no files, no internet, no programs, no <code>require</code>, and no direct game natives</strong>: <code>io</code>, <code>os</code>, <code>debug</code> and <code>package</code> don&#x27;t exist.</p>
 <p>A script from a stranger still plays with your game: it can blow up and teleport you. If you don&#x27;t like what one does, don&#x27;t run it.</p>
@@ -217,7 +296,7 @@ end)</code></pre>
 <p>Also not available: <code>collectgarbage</code>, <code>string.dump</code>, <code>__gc</code>, and compiled Lua files.</p>
 <h2 id="not-on-ps5-yet">Not on PS5 yet</h2>
 <p>These parts of the PC manual have no effect on the console build yet; a script that calls one gets a clear error that says so:</p>
-<ul><li><strong>Drawing</strong> — the whole <code>blunt.draw.*</code> set and <code>blunt.onDraw</code></li><li><strong>Keys</strong> — <code>blunt.key</code>, <code>blunt.keyPressed</code> (there is no keyboard)</li><li><strong>Menu options</strong> — <code>blunt.option.set / press</code></li><li><strong>Player</strong> — <code>setHeading</code>, <code>runSpeed</code></li><li><strong>Things</strong> — <code>setHeading</code>, <code>handsUp</code>, <code>paint</code></li><li><strong>World</strong> — <code>setGravity</code>, <code>fire</code></li><li><strong>Saving to disk</strong> — <code>blunt.save</code> / <code>load</code> work only while the game runs</li></ul>
+<ul><li><strong>Keyboard keys</strong> — <code>blunt.key</code> and <code>blunt.keyPressed</code> want <a href="#buttons-and-keybinds">controller buttons</a></li><li><strong>Menu options</strong> — <code>blunt.option.set / press</code></li><li><strong>Player</strong> — <code>setHeading</code>, <code>runSpeed</code></li><li><strong>Things</strong> — <code>setHeading</code>, <code>handsUp</code>, <code>paint</code></li><li><strong>World</strong> — <code>setGravity</code>, <code>fire</code></li><li><strong>Saving to disk</strong> — <code>blunt.save</code> / <code>load</code> work only while the game runs</li></ul>
 <p>Everything else from the PC manual works the same.</p>
 <h2 id="when-it-doesnt-work">When it doesn&#x27;t work</h2>
 <p>An error stops only that script. <strong>Lua Scripts</strong> shows it; the reason is also in BluntMenu&#x27;s log. Fix the file and press <strong>Reload scripts</strong>.</p>

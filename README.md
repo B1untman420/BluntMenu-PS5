@@ -68,10 +68,11 @@
 
 ## New in v0.4.1
 
-Fixes for bodyguards and the chauffeur.
+Fixes for bodyguards and the chauffeur, and your own name on your license plate.
 
 | | |
 | :--- | :--- |
+| 🔤 **License Plate Menu** (new) | *Vehicle Menu > License Plate Menu*: type your own plate name, up to 8 letters and digits. **On every vehicle I get in** puts it on by itself. Ready-made names and random plates are there too. |
 | 🚗 **Convoy fixed** | *Bodyguard Menu > Convoy*: bodyguards in their own car kept jumping between your car and theirs, with broken animations. They now get in their own car and stay there. |
 | 🛡️ **Formations fixed** | *Bodyguard Menu > Formation*: they ran circles around you. They now keep their places, follow the way you walk, and stay put while you only look around. |
 | 🧭 **Chauffeur drives you** | *Bodyguard Menu > Chauffeur*: with *Auto teleport to waypoint* on, a new waypoint teleported you there. It now waits while a chauffeur or auto-drive takes you. |

@@ -37,6 +37,13 @@ Settings Menu > Close GTA VI now (if closing takes a minute and ends in error CE
 - Save, then press it twice. How many seconds until the game is gone? Does the error still come?
 - If a message says the PS5 is still closing the game, wait up to 3 minutes for the next message.
 - Send me /data/bluntmenu/loader.log either way, and the older log next to it.
+Settings Menu > My Themes (your own pictures in the menu)
+- Copy the folder themes/Halloween from this zip to /data/bluntmenu/themes/ on the PS5, press Reload themes and choose
+  it. Do the banner, the background and the bottom bar show? How long does it take?
+- Move around a few pages. Is the text easy to read? Does anything flicker? Does the game stay stable?
+- Choose BluntMenu. Is the normal look back? Close the game with a theme on and start again: is the theme still there?
+- Make your own with themes/HOW-TO-MAKE-A-THEME.txt. "Save my look as a theme" makes a folder "My look 1".
+- Settings Menu > Menu Extras: markers, arrow, larger selected row, smooth scroll and a text of your own.
 Fun & Chaos > The floor is lava (god mode and Super Heroes off)
 - Stand on a road for more than 2 seconds. Do you catch fire and lose health? Does the fire go out on top of a car?
 Player Model Menu > Wardrobe Menu > Random outfit (as another model)

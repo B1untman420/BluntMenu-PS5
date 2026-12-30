@@ -1,0 +1,58 @@
+YOUR OWN THEME FOR BLUNTMENU PS5
+
+TRY THE EXAMPLE FIRST
+1. With FTP or a file manager, copy the folder "Halloween" to /data/bluntmenu/themes/ on the PS5.
+   You then have /data/bluntmenu/themes/Halloween/theme.ini and the pictures next to it.
+2. In the menu: Settings Menu > My Themes > Reload themes. Then choose Halloween.
+3. "BluntMenu" in the same list brings the normal look back.
+
+MAKE YOUR OWN
+1. Make a new folder in /data/bluntmenu/themes/. Its name is the name in the menu (47 letters at most).
+2. Put your files in it. Every file is optional:
+     header.png      the banner at the top           best: 700 x 190
+     background.png  the picture behind the options  best: about 420 x 570, taller than wide
+     footer.png      the bar at the bottom           best: 700 x 65
+     theme.ini       colors, fonts and the rest
+   PNG and JPG both work, up to 3840 x 2160. Larger pictures are made smaller. Header and footer are cut to their
+   shape from the middle. See-through parts become black. Moving pictures (GIF) do not work.
+3. Settings Menu > My Themes > Reload themes, then choose it.
+
+THE EASY WAY TO GET A theme.ini
+Set up your colors, fonts and layout in the menu. Then use My Themes > Save my look as a theme. That makes the folder
+"My look 1" with a theme.ini. Rename the folder, add your pictures and share it.
+
+WHAT CAN BE IN theme.ini
+One per line, such as  bar_opacity=60 . Lines that start with # are notes. What you leave out gets its normal value.
+Without a theme.ini, only the pictures change.
+
+Colors, as #RRGGBB, or none for the color of the accent:
+  color_title_left  color_title_right          the bar with the page name
+  color_selection_left  color_selection_right  the selected row
+  color_controls_left  color_controls_right    switches and sliders
+  color_background  color_titles  color_headings  color_options  color_selected_option  color_values
+  color_icons  color_markers
+  accent = BluntMenu, Purple Haze, Coral Bay, Ocean, Crimson, Lime, Amber, Violet, Flamingo, Lagoon, Graphite,
+           Midnight, Mint, Copper, Rose or Sand
+
+How much you can see through it, 0 to 100:
+  bar_opacity  background_opacity  picture_opacity (your background picture)
+
+Fonts:
+  title_font  option_font  footer_font = Condensed, Regular, Bold, Sans, Sans bold, Book, Machine, Headline
+                                         or Handwriting
+
+Extras, 1 for on and 0 for off:
+  show_markers (a dot before each row)   show_pointer (an arrow beside the selected row)   smooth_scroll
+  show_header  show_footer  show_icons  show_scrollbar  show_pictures  show_explanations
+  selected_size = 100 to 130   (how large the selected row is, in percent)
+  footer_text   = your own text at the bottom, 47 letters at most
+
+Size and place. Yours stay when a theme does not have these:
+  menu_scale 80 to 150   anchor Right, Centre or Left   offset_x -1600 to 1600   offset_y -260 to 1200
+Size and layout. These get their normal value when a theme does not have them:
+  menu_width 560 to 1000   header_height 70 to 300   row_height 44 to 80   max_options 6 to 19   corner_radius 0 to 40
+  menu_style Classic or Categories   button_hints Off, Under menu or Bottom of screen
+
+IF SOMETHING DOES NOT SHOW
+The menu tells you which picture it cannot use. /data/bluntmenu/loader.log has more, in the lines with "themes:".
+Only use pictures that you may share.

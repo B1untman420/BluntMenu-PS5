@@ -65,6 +65,14 @@ Bodyguard Menu > Chauffeur
 - Try a car with two seats and one with four. Does Jason or Lucia leave the chauffeur alone?
 - If you still get teleported or they get thrown out: send me loader.log and the name of the car.
 
+IF THE PS5 SAYS "THE MENU DOES NOT FIT THIS GAME" (PPSA01547 on 01.002.002, or a new game version)
+- Leave the game open. After about a minute the menu saves /data/bluntmenu/function-table.bin (it can take a little
+  longer) and tells you when it is done. It only reads the game and changes nothing.
+- Send me function-table.bin and loader.log from /data/bluntmenu/. Do not rename them.
+IF YOU HAVE PPSA38500 ON 01.002.001 OR 01.002.002, FIRMWARE BELOW 14.40, AND THE MENU WORKS (I need the same file from your copy, to compare)
+- In story mode: Settings Menu > Dump & function finder, press "Find functions (below 14.40)" once and wait until it is done.
+- Send me function-table.bin and loader.log from /data/bluntmenu/.
+
 ALSO CHECK (new in v0.4.0)
 Self Menu > Player Model Menu > Model Changer: women looked wrong on Jason (arms, face, hair), and men on Lucia.
 - Somebody whose looks do not fit your body now gives you a whole new body. Play as Jason and pick a few women, then as

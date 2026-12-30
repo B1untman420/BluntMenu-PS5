@@ -146,6 +146,8 @@ LUA: YOUR OWN MENUS AND FEATURES
 CLOSING THE GAME TAKES A MINUTE AND ENDS IN AN ERROR (01.002.001 and 01.002.002)
 - SAVE YOUR GAME, then Settings Menu > "Close GTA VI now", and press it twice. If the game still hangs after 10
   seconds, it is ended. How long did it take, and did you still get an error?
+  That can take another 30 seconds. Wait for the message "GTA VI is closed" before you start the game again.
+  If the GTA VI start picture comes up: does the game start again, or does the picture stay? Send loader.log.
 - Closing it from the PS5's own menu is as slow as before. Please do that once too, wait until it is done, and send
   loader.log before you send the menu again. The lines with "close:" say how long the PS5 needed.
 

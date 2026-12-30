@@ -72,6 +72,14 @@ Fixes for bodyguards and the chauffeur, and your own name on your license plate.
 
 | | |
 | :--- | :--- |
+| 🚪 **Close Game error fix** (new, experimental) | On game versions 01.002.001 and 01.002.002, closing the game could hang and end in error CE-108255-1. The menu now prevents the cause. **Send the menu first, then start GTA VI**, each time you play. |
+| ⚙️ **Game Tweaks** (new, experimental) | *Misc Menu > Game Tweaks*: **60 FPS**, **1080p or 720p**, **skip intro logos** and a steadier sky on PS5 Pro, all from the next game start. While you play: no heat haze, no camera shake, no pause menu music, more gore, 60 map markers, recording everywhere, and vibration in Remote Play. |
+| 🎯 **Gyro aim** (new) | *Weapon Menu > Gyro aim*: hold L2 and turn the controller to aim, with your own speed. |
+| 🛞 **Smooth steering** (new) | *Vehicle Menu > Driving*: small movements of the stick steer more gently. |
+| 🖥️ **Ultrawide** (new) | *Player Camera > Stretched res*: 21:9 and 32:9, for wide monitors that stretch the picture. |
+| ☀️ **No yellow tint** (new) | *Misc Menu > Clean Picture*: hot, sunny days look like normal ones. |
+| ❤️ **No relationship loss** (new) | *Stats Menu*: points that Jason and Lucia lose come back. What the story takes away does not. |
+| 🌙 **Bigger Lua scripts** | A `.lua` file can now have up to 128 KB (it was 16 KB), all files together 256 KB. A script can have 64 menus with 256 rows each. One that does not load is listed, and tells you why. |
 | 🔤 **License Plate Menu** (new) | *Vehicle Menu > License Plate Menu*: type your own plate name, up to 8 letters and digits. **On every vehicle I get in** puts it on by itself. Ready-made names and random plates are there too. |
 | 🚪 **Close GTA VI now** (improved, experimental) | *Settings Menu*: the menu now takes itself out of the game before it closes, and tells you when the game is really closed. For when closing hangs or ends in an error. Save your game first. |
 | 👕 **Random outfit fixed for other models** | *Player Model Menu > Wardrobe Menu*: after you changed your model, **Random outfit** put clothes made for Jason and Lucia on it, and the body glitched. You now get one of the complete outfits the game has for that model. |

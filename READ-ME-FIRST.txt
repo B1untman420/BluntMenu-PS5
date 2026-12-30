@@ -284,7 +284,7 @@ ALSO STILL OPEN
 DUMP & FUNCTION FINDER (Settings Menu > Dump & function finder)
 1. Write the option list: works on every firmware and does not touch the game. About a minute. It writes every row
    of the menu, what it is set to and whether it works, to /data/bluntmenu/options.txt
-2. Find functions: not in this version. The row says so.
+2. Find functions: works on firmware below 14.40. Writes functions.txt and function-table.bin to /data/bluntmenu.
 3. Write the dump: values of the game, to loader.log. WARNING: it can crash the game. Save first, then switch on
    "I saved my game". About half a minute.
    SIT IN A VEHICLE first, or the six vehicle parts stay empty. Do it while something is wrong, for example while

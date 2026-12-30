@@ -39,6 +39,10 @@ Settings Menu > Close GTA VI now (if closing takes a minute and ends in error CE
 - Send me /data/bluntmenu/loader.log either way, and the older log next to it.
 Fun & Chaos > The floor is lava (god mode and Super Heroes off)
 - Stand on a road for more than 2 seconds. Do you catch fire and lose health? Does the fire go out on top of a car?
+Player Model Menu > Wardrobe Menu > Random outfit (as another model)
+- Pick somebody in the Model Changer, then press Random outfit a few times. Is the body whole each time?
+- The same with "Random outfit every". Then turn it off: do the clothes from before come back?
+- If somebody still glitches: send me the name, a photo, and whether you were Jason or Lucia.
 Vehicle Menu > License Plate Menu
 - Get in a car and choose Custom plate name. Does your name show on the front and back plates?
 - Turn on "On every vehicle I get in" and take another car. Does it get your plate too? Does it stay on?

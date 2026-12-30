@@ -74,6 +74,7 @@ Fixes for bodyguards and the chauffeur, and your own name on your license plate.
 | :--- | :--- |
 | 🔤 **License Plate Menu** (new) | *Vehicle Menu > License Plate Menu*: type your own plate name, up to 8 letters and digits. **On every vehicle I get in** puts it on by itself. Ready-made names and random plates are there too. |
 | 🚪 **Close GTA VI now** (improved, experimental) | *Settings Menu*: the menu now takes itself out of the game before it closes, and tells you when the game is really closed. For when closing hangs or ends in an error. Save your game first. |
+| 👕 **Random outfit fixed for other models** | *Player Model Menu > Wardrobe Menu*: after you changed your model, **Random outfit** put clothes made for Jason and Lucia on it, and the body glitched. You now get one of the complete outfits the game has for that model. |
 | 🌋 **The floor is lava fixed** | *Blunt Menu > Fun & Chaos*: after two seconds on the ground you now really catch fire. It needs god mode and hero powers off, and tells you when they protect you. |
 | 🚗 **Convoy fixed** | *Bodyguard Menu > Convoy*: bodyguards in their own car kept jumping between your car and theirs, with broken animations. They now get in their own car and stay there. |
 | 🛡️ **Formations fixed** | *Bodyguard Menu > Formation*: they ran circles around you. They now keep their places, follow the way you walk, and stay put while you only look around. |

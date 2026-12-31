@@ -65,13 +65,17 @@ Bodyguard Menu > Chauffeur
 - Try a car with two seats and one with four. Does Jason or Lucia leave the chauffeur alone?
 - If you still get teleported or they get thrown out: send me loader.log and the name of the car.
 
-IF THE PS5 SAYS "THE MENU DOES NOT FIT THIS GAME" (PPSA01547 on 01.002.002, or a new game version)
+IF YOU HAVE PPSA01547 ON 01.002.002 (new: this copy should work now, but nobody has tried it on a PS5 yet)
+- Save your game first. Load kstuff, start GTA VI, send the menu and load story mode. Does the menu open?
+- Go through a few pages: teleport, spawn a vehicle, weapons, money, model changer. Tell me what works and what does not.
+- Not in this copy yet: weather and clouds, wet ground, heavier snowfall, picture filters and "No yellow tint".
+  To add them I need weather-data.bin. The menu writes it by itself when story mode has loaded.
+- Send me weather-data.bin and loader.log from /data/bluntmenu/, also if the game crashed or the menu did not open.
+
+IF THE PS5 SAYS "THE MENU DOES NOT FIT THIS GAME" (for example a new game version)
 - Leave the game open. After about a minute the menu saves /data/bluntmenu/function-table.bin (it can take a little
   longer) and tells you when it is done. It only reads the game and changes nothing.
 - Send me function-table.bin and loader.log from /data/bluntmenu/. Do not rename them.
-IF YOU HAVE PPSA38500 ON 01.002.001 OR 01.002.002, FIRMWARE BELOW 14.40, AND THE MENU WORKS (I need the same file from your copy, to compare)
-- In story mode: Settings Menu > Dump & function finder, press "Find functions (below 14.40)" once and wait until it is done.
-- Send me function-table.bin and loader.log from /data/bluntmenu/.
 
 ALSO CHECK (new in v0.4.0)
 Self Menu > Player Model Menu > Model Changer: women looked wrong on Jason (arms, face, hair), and men on Lucia.

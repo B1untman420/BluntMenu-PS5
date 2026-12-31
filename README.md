@@ -29,7 +29,19 @@
   <img src="docs/img/demo.gif" width="800" alt="Going through the Main Menu, Super Heroes, Abilities and Fun & Chaos">
 </p>
 
-> **Compatibility** · Needs a **jailbroken PS5** with an ELF loader on port `9021`, and GTA VI **`01.002.001`**, **`01.002.002`** (new in v0.3.9) or **`01.003.001`** (`PPSA38500` or `PPSA01547`). On firmware 14.40 or 14.42 with a PSN copy, load [kstuff-NG v1.06](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06) or newer first. The jailbreak and the game don’t come with the menu.
+> **Compatibility** · Needs a **jailbroken PS5** with an ELF loader on port `9021`, and GTA VI **`01.002.001`**, **`01.002.002`** or **`01.003.001`** (see the table below for your copy). On firmware 14.40 or 14.42 with a PSN copy, load [kstuff-NG v1.06](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06) or newer first. The jailbreak and the game don’t come with the menu.
+
+**Supported game versions**
+
+| Game version | `PPSA38500` | `PPSA01547` | `PPSA29660` |
+|---|:---:|:---:|:---:|
+| **01.002.001** | ✅ | ❌ | ❌ |
+| **01.002.002** | ✅ | ✅ new in v0.4.1 * | ❌ |
+| **01.003.001** | ✅ | ✅ | ✅ |
+
+\* On this copy, the weather and picture options and the start options such as 60 FPS don't work yet.
+
+One of these copies on a version that is not listed? The menu tells you it does not fit and changes nothing in the game. It saves `function-table.bin` in `/data/bluntmenu/`: send me that file with `loader.log`, and I can try to add your copy.
 
 ## Gameplay
 

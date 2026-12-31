@@ -77,6 +77,15 @@ IF THE PS5 SAYS YOUR GAME IS NOT SUPPORTED OR THE MENU DOES NOT FIT (another gam
   done. It only reads the game and changes nothing.
 - Send me these three from /data/bluntmenu/, and do not rename them: function-table.bin, weather-data.bin, loader.log
 
+ALSO CHECK (new in v0.4.1): Challenges and more
+- Main Menu > Challenges: play Gun Game, Kill Rush, Police Survival and Race to my waypoint once. Does the clock show
+  at the top, do your kills count, and do you get the next gun?
+- Kills count when you hit somebody with a normal shot. Explosions, cars and fists do not count.
+- Jump meter and 0-100 timer (same page): jump with a car, then stop and drive off. Do the numbers look right?
+- Health for each kill, Cash for each kill, They fly away: does it happen once for each kill?
+- Vehicle Menu > Driving > Cruise control: drive, switch it on, let go of R2. Does the car keep its speed? L2 ends it.
+- Teleport Menu > Surprise me, and Misc Menu > Overlay Menu > Position and direction.
+
 ALSO CHECK (new in v0.4.0)
 Self Menu > Player Model Menu > Model Changer: women looked wrong on Jason (arms, face, hair), and men on Lucia.
 - Somebody whose looks do not fit your body now gives you a whole new body. Play as Jason and pick a few women, then as

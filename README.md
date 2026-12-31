@@ -86,6 +86,12 @@ Fixes for bodyguards and the chauffeur, and your own name on your license plate.
 | :--- | :--- |
 | 🚪 **Close Game error fix** (new, experimental) | On game versions 01.002.001 and 01.002.002, closing the game could hang and end in error CE-108255-1. The menu now prevents the cause. **Send the menu first, then start GTA VI**, each time you play. |
 | ⚙️ **Game Tweaks** (new, experimental) | *Misc Menu > Game Tweaks*: **60 FPS**, **1080p or 720p**, **skip intro logos** and a steadier sky on PS5 Pro, all from the next game start. While you play: no heat haze, no camera shake, no pause menu music, more gore, 60 map markers, recording everywhere, and vibration in Remote Play. |
+| 🏆 **Challenges** (new) | *Main Menu > Challenges*: **Gun Game** (11 guns, each kill gives the next), **Kill Rush**, **Police Survival** and a **race to your waypoint**, with a clock on the screen and saved records. |
+| 🏎️ **Jump meter and 0-100 timer** (new) | *Challenges*: how far, high and long you jumped, and how fast your car gets to 100 and 200 km/h. |
+| 💀 **Kill rewards** (new) | *Challenges*: health or cash for each person you shoot dead, or they fly away. |
+| 🛣️ **Cruise control** (new) | *Vehicle Menu > Driving*: keeps your speed. R2 goes faster, L2 switches it off. |
+| 🎲 **Surprise me** (new) | *Teleport Menu*: takes you to a random place. |
+| 📍 **Position and direction** (new) | *Misc Menu > Overlay Menu*: your place on the map and which way you look. |
 | 🎯 **Gyro aim** (new) | *Weapon Menu > Gyro aim*: hold L2 and turn the controller to aim, with your own speed. |
 | 🛞 **Smooth steering** (new) | *Vehicle Menu > Driving*: small movements of the stick steer more gently. |
 | 🖥️ **Ultrawide** (new) | *Player Camera > Stretched res*: 21:9 and 32:9, for wide monitors that stretch the picture. |

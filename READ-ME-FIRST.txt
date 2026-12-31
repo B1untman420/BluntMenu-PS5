@@ -2,7 +2,7 @@ BluntMenu PS5 v0.4.1 - test build
 
 YOU NEED
 - Jailbroken PS5 with an ELF loader running on port 9021
-- GTA VI 01.002.001, 01.002.002 or 01.003.001 (PPSA38500 or PPSA01547)
+- GTA VI 01.002.001 (PPSA38500), 01.002.002 or 01.003.001 (PPSA38500 or PPSA01547)
 - On firmware 14.40 or 14.42 with a PSN copy: kstuff-NG v1.06 or newer, loaded FIRST
   https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06
 
@@ -72,10 +72,10 @@ IF YOU HAVE PPSA01547 ON 01.002.002 (new: this copy should work now, but nobody 
   To add them I need weather-data.bin. The menu writes it by itself when story mode has loaded.
 - Send me weather-data.bin and loader.log from /data/bluntmenu/, also if the game crashed or the menu did not open.
 
-IF THE PS5 SAYS "THE MENU DOES NOT FIT THIS GAME" (for example a new game version)
-- Leave the game open. After about a minute the menu saves /data/bluntmenu/function-table.bin (it can take a little
-  longer) and tells you when it is done. It only reads the game and changes nothing.
-- Send me function-table.bin and loader.log from /data/bluntmenu/. Do not rename them.
+IF THE PS5 SAYS YOUR GAME IS NOT SUPPORTED OR THE MENU DOES NOT FIT (another game version or another copy)
+- Load story mode and stay in it for about 5 minutes. The menu saves what I need by itself and tells you when it is
+  done. It only reads the game and changes nothing.
+- Send me these three from /data/bluntmenu/, and do not rename them: function-table.bin, weather-data.bin, loader.log
 
 ALSO CHECK (new in v0.4.0)
 Self Menu > Player Model Menu > Model Changer: women looked wrong on Jason (arms, face, hair), and men on Lucia.

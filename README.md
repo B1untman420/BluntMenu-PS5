@@ -41,7 +41,7 @@
 
 \* On this copy, the weather and picture options and the start options such as 60 FPS don't work yet.
 
-One of these copies on a version that is not listed? The menu tells you it does not fit and changes nothing in the game. It saves `function-table.bin` in `/data/bluntmenu/`: send me that file with `loader.log`, and I can try to add your copy.
+**Another version or copy?** The menu tells you it does not fit and changes nothing in the game. Load story mode and stay in it for about 5 minutes: it saves what is needed to add your copy. Then send me `function-table.bin`, `weather-data.bin` and `loader.log` from `/data/bluntmenu/`.
 
 ## Gameplay
 

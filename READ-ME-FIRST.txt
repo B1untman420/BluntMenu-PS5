@@ -2,7 +2,11 @@ BluntMenu PS5 v0.4.1 - test build
 
 YOU NEED
 - Jailbroken PS5 with an ELF loader running on port 9021
-- GTA VI 01.002.001 (PPSA38500), 01.002.002 or 01.003.001 (PPSA38500 or PPSA01547)
+- GTA VI in one of these versions:
+    01.002.001: PPSA38500
+    01.002.002: PPSA38500, PPSA01547
+    01.003.001: PPSA38500, PPSA01547, PPSA29660
+  Don't see your game version? Join our Discord and open a ticket: https://discord.gg/u4nuxAuG77
 - On firmware 14.40 or 14.42 with a PSN copy: kstuff-NG v1.06 or newer, loaded FIRST
   https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06
 
@@ -34,7 +38,11 @@ THE CHOICES IN BluntMenuInstall.bat
 
 PLEASE CHECK THIS FIRST (new and fixed in v0.4.1)
 Settings Menu > Close GTA VI now (if closing takes a minute and ends in error CE-108255-1)
-- Save, then press it twice. How many seconds until the game is gone? Does the error still come?
+- NEW: Settings Menu > "Fast close when I close the game". Switch it on once (it is saved). Then close GTA VI the
+  normal way from the PS5 menu. The menu should notice, take itself out and end the game if it hangs, and a message
+  says "GTA VI is closed". Is closing faster? Does the error still come? Send loader.log (lines with "close").
+  With it off, the log still notes what a closing game looks like, which helps me too.
+- Save, then press it once (it no longer asks a second time). How many seconds until the game is gone? Does the error still come?
 - If a message says the PS5 is still closing the game, wait up to 3 minutes for the next message.
 - Send me /data/bluntmenu/loader.log either way, and the older log next to it.
 Settings Menu > My Themes (your own pictures in the menu)
@@ -75,7 +83,96 @@ IF YOU HAVE PPSA01547 ON 01.002.002 (new: this copy should work now, but nobody 
 IF THE PS5 SAYS YOUR GAME IS NOT SUPPORTED OR THE MENU DOES NOT FIT (another game version or another copy)
 - Load story mode and stay in it for about 5 minutes. The menu saves what I need by itself and tells you when it is
   done. It only reads the game and changes nothing.
-- Send me these three from /data/bluntmenu/, and do not rename them: function-table.bin, weather-data.bin, loader.log
+- Join our Discord (https://discord.gg/u4nuxAuG77), open a ticket and put these three from /data/bluntmenu/ in it. Do
+  not rename them: function-table.bin, weather-data.bin, loader.log
+
+FIXED IN THIS BUILD
+- Infinite nitro (Vehicle Menu > Driving) did nothing unless "Nitro (fire with L3)" was on too. It now works by
+  itself: switch on Infinite nitro, hold L3 in a car. Does the car keep pushing for as long as you hold it?
+- My Themes: a tester chose Halloween and saw no change. Please choose it again with this build and send
+  /data/bluntmenu/loader.log. It now has lines that start with "[ol] theme" which tell me what the menu did.
+  Also send /data/bluntmenu/themes/My look 1/theme.ini if you have it.
+- My Themes: a theme whose files are one folder too deep (themes/Halloween/Halloween) now works, and an empty theme
+  folder now says so instead of "Themes loaded". If Halloween still changes nothing, what does the menu say?
+- New example theme in the zip: themes/Haunted Night. Copy it next to Halloween and try it the same way.
+- My music (Misc Menu > Radio Menu > My music) now also plays songs that are not in the menu's own folder:
+  folders inside /data/bluntmenu/music (one per album, for example), a USB stick or drive (the songs beside its
+  other files and those in its folder "Music"), and /data/music. Plug the stick in, press "Look for new songs".
+  Do the songs from the stick show in "Choose a song" and play? Only tested on a PC.
+- Little green dots: what is new in this version has a small green dot after its name, and so has each menu on
+  the way to it. Do you see them (Misc Menu, Settings Menu, Save Editor ...)? They go away with the next version.
+
+ALSO CHECK (new in v0.4.1): French
+- Settings Menu > Language > Francais. Is the whole menu readable, also the capital letters with accents in the
+  headings, and does every text fit? Search with R3 still finds the English names, and a few texts that the menu puts
+  together while it runs are still English. Tell me every text that is wrong or odd in French.
+
+ALSO CHECK (new in v0.4.1): BluntDive - its own row on the first page
+Slow-motion dives, aiming from the ground and combat rolls. Never tried on a console. It is OFF until you switch it on.
+- BluntDive > Dives & Rolls > "Dives and rolls" on. On foot, push the left stick and press the button under "Dive with".
+  Does the player dive, does time slow down, and can you aim and shoot in the air and on the ground?
+- "Combat roll (R1 twice)" with the left stick pushed: does the player roll? R1 once should still take cover.
+- BluntDive > Guns: "Rapid fire", "Two pistols" (R2 right, L2 left), "Show rounds". Do the shots sound and hit?
+  Does the game also shoot by itself (then you see two shots)? Is the left pistol in the hand?
+- BluntDive > Dive Camera and Body Poses: try each choice. Tell me what looks wrong (pose, gun, camera).
+- Switch "Dives and rolls" off again: does the player walk and shoot normally?
+- If you used the separate BluntDive menu before: do not send both. Its settings are not taken over.
+
+ALSO CHECK (new in v0.4.1): Save Editor - changes a save you are NOT playing (money, looks, clothes, weapons ...)
+This is new and was only tested on a PC with pretend saves. Copy your saves to a USB stick or the cloud first.
+- You need Garlic SaveMgr on the console: send garlic-savemgr.elf to the PS5 the same way as the menu (port 9021).
+  Get it from https://github.com/earthonion/garlic-savemgr. Do not open a save in its own web page while you use
+  the menu for it.
+- Misc Menu > Save Editor. Status should say "Ready" and how many saves it found. If not, select "Look for saves
+  again" and tell me what it says.
+- Pick a save that you are NOT in right now (never the one you loaded: the game would write over it or break).
+  Reading takes a few seconds. Do the amounts match what that save really has?
+- Change an amount with left and right, or "All to the most", then "Write to this save" once. Wait for "Done".
+  Every change in the Save Editor takes one press. Press more while it works and they wait in line, up to 8.
+  "Put the old save back" undoes only the last change.
+  Do not close the game or switch the console off while it writes.
+- Then load that save from the game's own menu. Is the money there? Does the game load it normally?
+- "Put the old save back" undoes the last change. The old files are also kept in /data/bluntmenu/old-saves.
+- "Lucia plays as" and "Jason plays as": under the money of a save there are 676 looks for Lucia and 857 for Jason
+  (another character's face, hair and body). Kodak and Niko Bellic are two of Jason's. With Kodak he gets the face, the hair and the chain, and keeps
+  Jason's own clothes. Pick one with one press, wait for "Done", then load that save.
+  Does it show, and does the game play normally? The own look at the top of the list puts them back.
+  The known ones, Kodak and Niko are shown at once; the others are under "All characters", by letter.
+  Only a few are known to work from other players' saves. Most are untested: some may not show, or show only partly.
+  This was never tried on a console, so keep a copy of the save.
+- Clothes: "Save all outfits as XML files" writes the saved outfits of both to /data/bluntmenu/outfits. Put outfit files
+  from others in that folder, read the save again, choose the place (1 to 11) with left and right, then Cross.
+  Lucia's outfits only fit Lucia, Jason's only Jason. Is the outfit in the wardrobe after you load that save?
+- "More in this save" has the rest, one page each. Try one thing at a time and load the save after each:
+  Player stats (skills, armour, relationship), weapons & ammo for Lucia and for Jason (a new gun lands in the trunk of
+  their car, without ammo; grenades in the weapon wheel), Garages, Vehicles, Collectibles & activities, Safe houses (only once the story is
+  finished) and Items (own all clothes, without those that the story gives). "Not tested" means nobody has seen it work.
+  Things marked as found may never appear in the world of that save again.
+- Change the chapter (More in this save > Story): puts the WHOLE story of another save into yours. It needs a story file
+  of the chapter you want, and none is in this zip.
+  1. Someone who is in that chapter picks "Save this story as a file". It lands in /data/bluntmenu/chapters.
+     A save file straight from the game works too. Only share your own: the file holds everything in that save.
+  2. Put the file in /data/bluntmenu/chapters on your console and read your save again.
+  3. Pick "Chapter N: name", press Cross once, wait for "Done", and load that save.
+  Your money comes along. "Bring my things along" also takes weapons (without their parts), clothes, garages, cars
+  (without paint and mods), skills and looks, as far as each is safe. Your old story stays in the list as "my-story-...".
+  The game's own list shows the old name and percentage until you save in the game.
+  This was never tried on a console. Does the save load, is the right mission next, can you play that mission and save?
+  Single missions cannot be changed here. I need story files of chapters 2, 4 and 5, best right after the chapter starts.
+- Another look makes the save a little bigger, and the way back to their
+  own look is a file in /data/bluntmenu/old-saves: do not delete that folder.
+- If it ever says that writing failed: do NOT close the save in Garlic SaveMgr. Press "Put the old save back".
+- Whole player models as files: "save her look as XML" / "save his look as XML" (Clothes page) writes face, hair, body and
+  clothes to /data/bluntmenu/outfits. Put a file from somebody else there, read the save again and pick "wear the look of".
+- Vehicles: about 180 to add, each into a free garage place (own a garage first). A few say "never call it by phone":
+  players report crashes when they do. Is the car in the garage, complete, and can you drive it out?
+- The autosave cannot be changed. Cash goes up to 20,000, the bank as far as your BuckMe level allows, savings 2,000,000.
+- If anything goes wrong, send me /data/bluntmenu/loader.log (lines that start with "saves:").
+
+ALSO CHECK (new in v0.4.1): is the game smoother with the menu open?
+- The menu asks less of the game now. Stand still, open the menu on the first page for 20 seconds, close it, wait 7
+  seconds. Do the same on Super Heroes. Then send loader.log: the lines with "[cost]" say what the menu costs.
+- Do the small arrows on the right of the rows look normal? And the "Categories" menu style?
 
 ALSO CHECK (new in v0.4.1): Challenges and more
 - Main Menu > Challenges: play Gun Game, Kill Rush, Police Survival and Race to my waypoint once. Does the clock show
@@ -176,7 +273,7 @@ LUA: YOUR OWN MENUS AND FEATURES
   A wrong value can crash the game or harm a save. Only for scripts you trust.
 
 CLOSING THE GAME TAKES A MINUTE AND ENDS IN AN ERROR (01.002.001 and 01.002.002)
-- SAVE YOUR GAME, then Settings Menu > "Close GTA VI now", and press it twice. If the game still hangs after 10
+- SAVE YOUR GAME, then Settings Menu > "Close GTA VI now", and press it once. If the game still hangs after 10
   seconds, it is ended. How long did it take, and did you still get an error?
   That can take another 30 seconds. Wait for the message "GTA VI is closed" before you start the game again.
   If the GTA VI start picture comes up: does the game start again, or does the picture stay? Send loader.log.

@@ -29,19 +29,21 @@
   <img src="docs/img/demo.gif" width="800" alt="Going through the Main Menu, Super Heroes, Abilities and Fun & Chaos">
 </p>
 
-> **Compatibility** · Needs a **jailbroken PS5** with an ELF loader on port `9021`, and GTA VI **`01.002.001`**, **`01.002.002`** or **`01.003.001`** (see the table below for your copy). On firmware 14.40 or 14.42 with a PSN copy, load [kstuff-NG v1.06](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06) or newer first. The jailbreak and the game don’t come with the menu.
+> **Compatibility** · Needs a **jailbroken PS5** with an ELF loader on port `9021`, and GTA VI **`01.002.001`**, **`01.002.002`** or **`01.003.001`** (see the list below for your copy). On firmware 14.40 or 14.42 with a PSN copy, load [kstuff-NG v1.06](https://github.com/EchoStretch/kstuff-ng/releases/tag/v1.06) or newer first. The jailbreak and the game don’t come with the menu.
 
-**Supported game versions**
+## Game versions
 
-| Game version | `PPSA38500` | `PPSA01547` | `PPSA29660` |
-|---|:---:|:---:|:---:|
-| **01.002.001** | ✅ | ❌ | ❌ |
-| **01.002.002** | ✅ | ✅ new in v0.4.1 * | ❌ |
-| **01.003.001** | ✅ | ✅ | ✅ |
+- **01.002.001**: `PPSA38500`
+- **01.002.002**: `PPSA38500`, `PPSA01547` (new in v0.4.1 *)
+- **01.003.001**: `PPSA38500`, `PPSA01547`, `PPSA29660`
 
 \* On this copy, the weather and picture options and the start options such as 60 FPS don't work yet.
 
-**Another version or copy?** The menu tells you it does not fit and changes nothing in the game. Load story mode and stay in it for about 5 minutes: it saves what is needed to add your copy. Then send me `function-table.bin`, `weather-data.bin` and `loader.log` from `/data/bluntmenu/`.
+### ❓ Don't see your game version?
+
+**[Join our Discord](https://discord.gg/u4nuxAuG77) and open a ticket.**
+
+To help us add it: send the menu, load story mode and stay in it for about 5 minutes. The menu changes nothing in a game it doesn't know, it only saves what we need. Then put `function-table.bin`, `weather-data.bin` and `loader.log` from `/data/bluntmenu/` in your ticket.
 
 ## Gameplay
 
@@ -80,12 +82,25 @@
 
 ## New in v0.4.1
 
+🎆 **Happy New Year!** Thank you for playing and testing in 2026.
+
 Fixes for bodyguards and the chauffeur, and your own name on your license plate.
 
 | | |
 | :--- | :--- |
 | 🚪 **Close Game error fix** (new, experimental) | On game versions 01.002.001 and 01.002.002, closing the game could hang and end in error CE-108255-1. The menu now prevents the cause. **Send the menu first, then start GTA VI**, each time you play. |
 | ⚙️ **Game Tweaks** (new, experimental) | *Misc Menu > Game Tweaks*: **60 FPS**, **1080p or 720p**, **skip intro logos** and a steadier sky on PS5 Pro, all from the next game start. While you play: no heat haze, no camera shake, no pause menu music, more gore, 60 map markers, recording everywhere, and vibration in Remote Play. |
+| 💾 **Save Editor** (new, experimental) | *Misc Menu > Save Editor*: changes the **cash, bank and savings in a save you are not playing**, then you load that save. Needs [Garlic SaveMgr](https://github.com/earthonion/garlic-savemgr) on the console. Keeps a copy of the old save and can put it back. Only tested on a PC so far: back up your saves first. |
+| 🎭 **Play as another character** (new, experimental) | *Misc Menu > Save Editor*: puts another character on Lucia (676 looks) or Jason (857, **Kodak** and **Niko Bellic** among them) in a save you are not playing, and their own look back. Most are untested and may not show. Needs Garlic SaveMgr. Never tried on a console: keep a copy of the save. |
+| 🧰 **More in a save** (new, experimental) | *Misc Menu > Save Editor > More in this save*: **clothes and whole player models as XML files** to share and wear, garages and about 180 **vehicles**, skills and armour, **weapons and ammo** for Lucia and Jason, all clothes, **collectibles and activities**, and Jason's house after the story. Needs Garlic SaveMgr. Never tried on a console: back up your saves first. |
+| 📖 **Change the chapter of a save** (new, experimental) | *Misc Menu > Save Editor > More in this save > Story*: puts the whole story of another save into yours, with your money, weapons, clothes, cars, skills and looks as far as possible. You need a **story file** from someone in that chapter (`/data/bluntmenu/chapters`); none is included. Your own story is kept as a file. Never tried on a console yet. |
+| ⚡ **Lighter menu** | The open menu sends the game up to 43% fewer drawing calls. How much smoother that is on a console is still being measured. |
+| 🇫🇷 **French** (new) | *Settings Menu > Language*: the menu in French. Search with R3 still uses the English names. |
+| 🤸 **BluntDive** (new, experimental) | Its own row on the first page: slow-motion dives, aiming and shooting from the air and the ground, combat rolls, two pistols, a dive camera and body poses. Off until you switch it on. Never tried on a console. |
+| 🟢 **Green dots for what is new** (new) | A small green dot after the name of every option that came with this version, and on each menu on the way to it. |
+| 🎵 **My music from a USB stick** (new) | *Misc Menu > Radio Menu > My music*: also plays songs from folders inside `/data/bluntmenu/music`, from a USB stick or drive (beside its files or in its `Music` folder) and from `/data/music`. |
+| ⚡ **Fast close** (new, experimental) | *Settings Menu > Fast close when I close the game*: close GTA VI the normal way and the menu notices, takes itself out and ends a game that hangs. **Close GTA VI now** needs one press now, not two. |
+| 🚀 **Infinite nitro fixed** | *Vehicle Menu > Driving*: it did nothing unless normal nitro was on too. It now works by itself: hold L3. |
 | 🏆 **Challenges** (new) | *Main Menu > Challenges*: **Gun Game** (11 guns, each kill gives the next), **Kill Rush**, **Police Survival** and a **race to your waypoint**, with a clock on the screen and saved records. |
 | 🏎️ **Jump meter and 0-100 timer** (new) | *Challenges*: how far, high and long you jumped, and how fast your car gets to 100 and 200 km/h. |
 | 💀 **Kill rewards** (new) | *Challenges*: health or cash for each person you shoot dead, or they fly away. |
